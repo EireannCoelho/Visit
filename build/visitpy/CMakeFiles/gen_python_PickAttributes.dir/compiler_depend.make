@@ -1,0 +1,2 @@
+# Empty custom commands generated dependencies file for gen_python_PickAttributes.
+# This may be replaced when dependencies are built.

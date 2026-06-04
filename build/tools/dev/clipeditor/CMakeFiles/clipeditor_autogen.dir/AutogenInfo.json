@@ -1,0 +1,173 @@
+{
+	"BUILD_DIR" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/clipeditor_autogen",
+	"CMAKE_BINARY_DIR" : "/home/users/ecoelho/visit3.4.0/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor",
+	"CMAKE_EXECUTABLE" : "/home/users/hank/third_party/cmake/3.24.3/linux-x86_64_gcc-11.4/bin/cmake",
+	"CMAKE_LIST_FILES" : 
+	[
+		"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/CMakeLists.txt"
+	],
+	"CMAKE_SOURCE_DIR" : "/home/users/ecoelho/visit3.4.0/src",
+	"DEP_FILE" : "",
+	"DEP_FILE_RULE_NAME" : "",
+	"HEADERS" : 
+	[
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/ClipEditor.h",
+			"Mu",
+			"EWIEGA46WW/moc_ClipEditor.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/DataSet.h",
+			"Mu",
+			"EWIEGA46WW/moc_DataSet.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Font.h",
+			"Mu",
+			"EWIEGA46WW/moc_Font.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Matrix.h",
+			"Mu",
+			"EWIEGA46WW/moc_Matrix.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Shape.h",
+			"Mu",
+			"EWIEGA46WW/moc_Shape.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Transforms.h",
+			"Mu",
+			"EWIEGA46WW/moc_Transforms.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Vector.h",
+			"Mu",
+			"EWIEGA46WW/moc_Vector.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Viewer.h",
+			"Mu",
+			"EWIEGA46WW/moc_Viewer.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/clipeditor_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/clipeditor_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"QT_CORE_LIB",
+		"QT_GUI_LIB",
+		"QT_NO_DEBUG",
+		"QT_OPENGL_LIB",
+		"QT_WIDGETS_LIB",
+		"VTK_VERSION_HEX=524544",
+		"_LARGEFILE64_SOURCE"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtOpenGL",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtWidgets",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtGui",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtCore",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/mkspecs/linux-g++-64",
+		"/usr/include/c++/11",
+		"/usr/include/x86_64-linux-gnu/c++/11",
+		"/usr/include/c++/11/backward",
+		"/usr/lib/gcc/x86_64-linux-gnu/11/include",
+		"/usr/local/include",
+		"/usr/include/x86_64-linux-gnu",
+		"/usr/include"
+	],
+	"MOC_MACRO_NAMES" : [ "Q_OBJECT", "Q_GADGET", "Q_NAMESPACE", "Q_NAMESPACE_EXPORT" ],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/bin/g++",
+		"-dM",
+		"-E",
+		"-c",
+		"/home/users/hank/third_party/cmake/3.24.3/linux-x86_64_gcc-11.4/share/cmake-3.24/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/clipeditor_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 32,
+	"PARSE_CACHE_FILE" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/CMakeFiles/clipeditor_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/bin/moc",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 5,
+	"QT_VERSION_MINOR" : 14,
+	"SETTINGS_FILE" : "/home/users/ecoelho/visit3.4.0/build/tools/dev/clipeditor/CMakeFiles/clipeditor_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/ClipEditor.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/DataSet.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Font.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Matrix.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Shape.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Transforms.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Vector.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/Viewer.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/tools/dev/clipeditor/main.C",
+			"Mu",
+			null
+		]
+	],
+	"VERBOSITY" : 0
+}

@@ -1,0 +1,42 @@
+file(REMOVE_RECURSE
+  "../../../exe/xmledit"
+  "../../../exe/xmledit.pdb"
+  "CMakeFiles/xmledit_autogen.dir/AutogenUsed.txt"
+  "CMakeFiles/xmledit_autogen.dir/ParseCache.txt"
+  "xmledit_autogen"
+  "CMakeFiles/xmledit.dir/XMLDocument.C.o"
+  "CMakeFiles/xmledit.dir/XMLDocument.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEdit.C.o"
+  "CMakeFiles/xmledit.dir/XMLEdit.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditAttribute.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditAttribute.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditCode.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditCode.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditCodeGeneratorWindow.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditCodeGeneratorWindow.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditCodeSelectionDialog.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditCodeSelectionDialog.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditConstants.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditConstants.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditEnums.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditEnums.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditFields.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditFields.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditFunctions.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditFunctions.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditIncludes.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditIncludes.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditMain.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditMain.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditMakefile.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditMakefile.C.o.d"
+  "CMakeFiles/xmledit.dir/XMLEditPlugin.C.o"
+  "CMakeFiles/xmledit.dir/XMLEditPlugin.C.o.d"
+  "CMakeFiles/xmledit.dir/xmledit_autogen/mocs_compilation.cpp.o"
+  "CMakeFiles/xmledit.dir/xmledit_autogen/mocs_compilation.cpp.o.d"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang CXX)
+  include(CMakeFiles/xmledit.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

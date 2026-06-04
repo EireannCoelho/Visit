@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<Plugin name="ECOELHO" type="database" label="ECOELHO Custom Reader" version="1.0" dbtype="STSD">
+  <FilePatterns>
+    *.ecoelho
+  </FilePatterns>
+</Plugin>

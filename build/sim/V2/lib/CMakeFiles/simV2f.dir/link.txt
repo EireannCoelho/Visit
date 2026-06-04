@@ -1,0 +1,2 @@
+/bin/ar qc ../../../lib/libsimV2f.a CMakeFiles/simV2f.dir/visitfortransimV2interface.c.o
+/bin/ranlib ../../../lib/libsimV2f.a
