@@ -12,7 +12,7 @@
 #include <vtkDataSet.h>
 #include <vtkIdList.h>
 #include <vtkBitArray.h>
-#include <vtkIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkPointData.h>
 #include <vtkUnsignedCharArray.h>
 
@@ -475,8 +475,8 @@ avtSummationQuery::Execute(vtkDataSet *ds, const int dom)
                                  ds->GetPointData()->GetArray("avtGhostNodes");
     }
     int comp =0;
-    vtkIntArray *originalCells = NULL;
-    vtkIntArray *originalNodes = NULL;
+    vtkIdTypeArray *originalCells = NULL;
+    vtkIdTypeArray *originalNodes = NULL;
 
     // Determine if the variable begin summed is volume dependent.
     vtkBitArray *volumeDependent = vtkBitArray::SafeDownCast(ds->GetFieldData()->GetArray("VolumeDependent"));
@@ -486,7 +486,7 @@ avtSummationQuery::Execute(vtkDataSet *ds, const int dom)
     {
         if (pointData)
         {
-            originalNodes = (vtkIntArray *)
+            originalNodes = (vtkIdTypeArray *)
                          ds->GetPointData()->GetArray("avtOriginalNodeNumbers");
             if (originalNodes)
             {
@@ -500,7 +500,7 @@ avtSummationQuery::Execute(vtkDataSet *ds, const int dom)
         }
         else
         {
-            originalCells = (vtkIntArray *)
+            originalCells = (vtkIdTypeArray *)
                          ds->GetCellData()->GetArray("avtOriginalCellNumbers");
             if (originalCells)
             {
@@ -513,7 +513,7 @@ avtSummationQuery::Execute(vtkDataSet *ds, const int dom)
             }
         }
     }
-    std::set<int> summedElements;
+    std::set<vtkIdType> summedElements;
 
     int nvalues = arr->GetNumberOfTuples();
     int ncomps  = arr->GetNumberOfComponents();
@@ -585,13 +585,13 @@ avtSummationQuery::Execute(vtkDataSet *ds, const int dom)
 
         if (originalCells)
         {
-            int origCell = (int)originalCells->GetComponent(i, comp); 
+            vtkIdType origCell = (vtkIdType)originalCells->GetComponent(i, comp); 
             if (!(summedElements.insert(origCell)).second) 
                 continue;
         } 
         else if (originalNodes)
         {
-            int origNode = (int)originalNodes->GetComponent(i, comp); 
+            vtkIdType origNode = (vtkIdType)originalNodes->GetComponent(i, comp); 
             if (origNode == -1 || !(summedElements.insert(origNode)).second) 
                 continue;
         }

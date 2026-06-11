@@ -12,7 +12,7 @@
 // VTK
 #include <vtkCellData.h>
 #include <vtkCellTypes.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkFloatArray.h>
 #include <vtkDoubleArray.h>
 #include <vtkRectilinearGrid.h>
@@ -1046,11 +1046,11 @@ avtH5PartFileFormat::GetParticleMesh(int timestate)
     debug5 << "avtH5PartFileFormat::GetParticleMesh(): "
            << " Creating avtOriginalCellNumbers early" << std::endl;
 
-    vtkUnsignedIntArray *origZones = vtkUnsignedIntArray::New();
+    vtkIdTypeArray *origZones = vtkIdTypeArray::New();
     origZones->SetName("avtOriginalCellNumbers");
     origZones->SetNumberOfComponents(2);
     origZones->SetNumberOfTuples(nPoints);
-    unsigned int *iptr = (unsigned int *) origZones->GetVoidPointer(0);
+    vtkIdType *iptr = (vtkIdType *) origZones->GetVoidPointer(0);
 
     if (it->second == H5PART_FLOAT64)
     {
@@ -1066,7 +1066,7 @@ avtH5PartFileFormat::GetParticleMesh(int timestate)
           {
             // domain 0. This format is single domain so it's probably okay.
             *iptr++ = 0;
-            *iptr++ = (unsigned int) idList[i];
+            *iptr++ = (vtkIdType) idList[i];
         
             debug5 << "Domain " << 0 << " cell " << idList[i]
                    << std::endl;
@@ -1089,7 +1089,7 @@ avtH5PartFileFormat::GetParticleMesh(int timestate)
           {
             // domain 0. This format is single domain so it's probably okay.
             *iptr++ = 0;
-            *iptr++ = (unsigned int) idList[i];
+            *iptr++ = (vtkIdType) idList[i];
         
             debug5 << "Domain " << 0 << " cell " << idList[i]
                    << std::endl;
@@ -1112,7 +1112,7 @@ avtH5PartFileFormat::GetParticleMesh(int timestate)
           {
             // domain 0. This format is single domain so it's probably okay.
             *iptr++ = 0;
-            *iptr++ = (unsigned int) idList[i];
+            *iptr++ = (vtkIdType) idList[i];
         
             debug5 << "Domain " << 0 << " cell " << idList[i]
                    << std::endl;
@@ -1135,7 +1135,7 @@ avtH5PartFileFormat::GetParticleMesh(int timestate)
           {
             // domain 0. This format is single domain so it's probably okay.
             *iptr++ = 0;
-            *iptr++ = (unsigned int) idList[i];
+            *iptr++ = (vtkIdType) idList[i];
         
             debug5 << "Domain " << 0 << " cell " << idList[i]
                    << std::endl;

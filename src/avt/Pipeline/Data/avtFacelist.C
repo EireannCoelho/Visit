@@ -15,7 +15,7 @@
 #include <vtkPointData.h>
 #include <vtkPolyData.h>
 #include <vtkUnstructuredGrid.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 
 #include <avtFacelist.h>
 #include <avtParallel.h>

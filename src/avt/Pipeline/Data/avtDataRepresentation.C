@@ -66,6 +66,8 @@ avtVtkmDataSet *avtDataRepresentation::nullVTKmDataset         = NULL;
 #include <vtkDataSet.h>
 #include <vtkDoubleArray.h>
 #include <vtkFloatArray.h>
+#include <vtkIdTypeArray.h>
+#include <vtkIntArray.h>
 #include <vtkPointData.h>
 #include <vtkPoints.h>
 #include <vtkPolyData.h>
@@ -515,6 +517,20 @@ ConvertVTKToVTKm(vtkDataSet *data)
                     vtkm::cont::Field(array->GetName(),
                     vtkm::cont::Field::Association::Points, fieldArray));
             }
+            else if (array->GetDataType() == VTK_ID_TYPE)
+            {
+                // avtOriginalNodeNumbers is a 2-component vtkIdTypeArray.
+                vtkIdType nVals = array->GetNumberOfTuples();
+                vtkm::Vec<vtkm::Int64,2> *vals =
+                    reinterpret_cast<vtkm::Vec<vtkm::Int64,2> *>(array->GetVoidPointer(0));
+
+                vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Int64,2> > fieldArray =
+                    vtkm::cont::make_ArrayHandle(vals, nVals, vtkm::CopyFlag::On);
+
+                ds.AddField(
+                    vtkm::cont::Field(array->GetName(),
+                    vtkm::cont::Field::Association::Points, fieldArray));
+            }
         }
         else if (array->GetNumberOfComponents() == 3)
         {
@@ -642,6 +658,20 @@ ConvertVTKToVTKm(vtkDataSet *data)
                 // Wrap the vector data as an array handle.
                 // This is good as long as the VTK object is around. Is it safe?
                 vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::UInt32,2> > fieldArray =
+                    vtkm::cont::make_ArrayHandle(vals, nVals, vtkm::CopyFlag::On);
+
+                ds.AddField(
+                    vtkm::cont::Field(array->GetName(),
+                    vtkm::cont::Field::Association::Cells, fieldArray));
+            }
+            else if (array->GetDataType() == VTK_ID_TYPE)
+            {
+                // avtOriginalCellNumbers is a 2-component vtkIdTypeArray.
+                vtkIdType nVals = array->GetNumberOfTuples();
+                vtkm::Vec<vtkm::Int64,2> *vals =
+                    reinterpret_cast<vtkm::Vec<vtkm::Int64,2> *>(array->GetVoidPointer(0));
+
+                vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Int64,2> > fieldArray =
                     vtkm::cont::make_ArrayHandle(vals, nVals, vtkm::CopyFlag::On);
 
                 ds.AddField(
@@ -1277,6 +1307,7 @@ ConvertVTKmToVTK(avtVtkmDataSet *data)
         using ScalarFloat64 = vtkm::cont::ArrayHandle<vtkm::Float64>;
         using Vector2Int32  = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Int32,2> >;
         using Vector2UInt32 = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::UInt32,2> >;
+        using Vector2Int64  = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Int64,2> >;
         using Vector2Float64 = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Float64,2> >;
         using Vector3Float32 = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Float32,3> >;
         using Vector3Float64 = vtkm::cont::ArrayHandle<vtkm::Vec<vtkm::Float64,3> >;
@@ -1404,6 +1435,28 @@ ConvertVTKmToVTK(avtVtkmDataSet *data)
                 memcpy(outArray->GetVoidPointer(0),
                     fieldArray.WritePortal().GetArray(),
                     2*sizeof(unsigned int)*nValues);
+                attr->AddArray(outArray);
+                attr->SetActiveScalars(fieldName);
+                attr->CopyFieldOn(fieldName);
+                outArray->Delete();
+            }
+            else if (field.IsType<Vector2Int64>())
+            {
+                // 2-component 64-bit signed ids: avtOriginalCellNumbers and
+                // avtOriginalNodeNumbers are vtkIdTypeArray (vtkIdType).
+                Vector2Int64 fieldArray;
+                field.AsArrayHandle(fieldArray);
+
+                vtkm::Id nValues = fieldArray.GetNumberOfValues();
+
+                vtkIdTypeArray *outArray = vtkIdTypeArray::New();
+                outArray->SetName(fieldName);
+                outArray->SetNumberOfComponents(2);
+                outArray->SetNumberOfTuples(nValues);
+
+                memcpy(outArray->GetVoidPointer(0),
+                    fieldArray.WritePortal().GetArray(),
+                    2*sizeof(vtkm::Int64)*nValues);
                 attr->AddArray(outArray);
                 attr->SetActiveScalars(fieldName);
                 attr->CopyFieldOn(fieldName);

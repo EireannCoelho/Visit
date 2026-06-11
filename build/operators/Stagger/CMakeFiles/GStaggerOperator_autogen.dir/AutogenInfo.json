@@ -1,0 +1,202 @@
+{
+	"BUILD_DIR" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/GStaggerOperator_autogen",
+	"CMAKE_BINARY_DIR" : "/home/users/ecoelho/visit3.4.0/build",
+	"CMAKE_CURRENT_BINARY_DIR" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger",
+	"CMAKE_CURRENT_SOURCE_DIR" : "/home/users/ecoelho/visit3.4.0/src/operators/Stagger",
+	"CMAKE_EXECUTABLE" : "/home/users/hank/third_party/cmake/3.24.3/linux-x86_64_gcc-11.4/bin/cmake",
+	"CMAKE_LIST_FILES" : [ "/home/users/ecoelho/visit3.4.0/src/operators/Stagger/CMakeLists.txt" ],
+	"CMAKE_SOURCE_DIR" : "/home/users/ecoelho/visit3.4.0/src",
+	"DEP_FILE" : "",
+	"DEP_FILE_RULE_NAME" : "",
+	"HEADERS" : 
+	[
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/QvisStaggerWindow.h",
+			"Mu",
+			"EWIEGA46WW/moc_QvisStaggerWindow.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerAttributes.h",
+			"Mu",
+			"EWIEGA46WW/moc_StaggerAttributes.cpp",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerPluginInfo.h",
+			"Mu",
+			"EWIEGA46WW/moc_StaggerPluginInfo.cpp",
+			null
+		]
+	],
+	"HEADER_EXTENSIONS" : [ "h", "hh", "h++", "hm", "hpp", "hxx", "in", "txx" ],
+	"INCLUDE_DIR" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/GStaggerOperator_autogen/include",
+	"MOC_COMPILATION_FILE" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/GStaggerOperator_autogen/mocs_compilation.cpp",
+	"MOC_DEFINITIONS" : 
+	[
+		"GStaggerOperator_EXPORTS",
+		"QT_CORE_LIB",
+		"QT_GUI_LIB",
+		"QT_NETWORK_LIB",
+		"QT_NO_DEBUG",
+		"QT_OPENGL_LIB",
+		"QT_PRINTSUPPORT_LIB",
+		"QT_UITOOLS_LIB",
+		"QT_WIDGETS_LIB",
+		"QT_XML_LIB",
+		"VTK_VERSION_HEX=524544",
+		"_LARGEFILE64_SOURCE"
+	],
+	"MOC_DEPEND_FILTERS" : 
+	[
+		[
+			"Q_PLUGIN_METADATA",
+			"[\n][ \t]*Q_PLUGIN_METADATA[ \t]*\\([^\\)]*FILE[ \t]*\"([^\"]+)\""
+		]
+	],
+	"MOC_INCLUDES" : 
+	[
+		"/home/users/ecoelho/visit3.4.0/src/operators/Stagger",
+		"/home/users/ecoelho/visit3.4.0/build/include",
+		"/home/users/ecoelho/visit3.4.0/src/include",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Database",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Pipeline",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Plotter",
+		"/home/users/ecoelho/visit3.4.0/src/common/comm",
+		"/home/users/ecoelho/visit3.4.0/src/common/expr",
+		"/home/users/ecoelho/visit3.4.0/src/common/icons",
+		"/home/users/ecoelho/visit3.4.0/src/common/misc",
+		"/home/users/ecoelho/visit3.4.0/src/common/parser",
+		"/home/users/ecoelho/visit3.4.0/src/common/plugin",
+		"/home/users/ecoelho/visit3.4.0/src/common/proxybase",
+		"/home/users/ecoelho/visit3.4.0/src/common/state",
+		"/home/users/ecoelho/visit3.4.0/src/common/utility",
+		"/home/users/hank/third_party/zlib/1.2.11/linux-x86_64_gcc-11.4/include",
+		"/home/users/ecoelho/visit3.4.0/src/avt/DBAtts/MetaData",
+		"/home/users/ecoelho/visit3.4.0/src/avt/DBAtts/SIL",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Database/Database",
+		"/home/users/ecoelho/visit3.4.0/src/avt/FileWriter",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Filters",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Math",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Pipeline/AbstractFilters",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Pipeline/Data",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Pipeline/Pipeline",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Pipeline/Sinks",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Pipeline/Sources",
+		"/home/users/ecoelho/visit3.4.0/src/avt/VisWindow/VisWindow",
+		"/home/users/ecoelho/visit3.4.0/src/visit_vtk/full",
+		"/home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight",
+		"/home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1",
+		"/home/users/hank/third_party/python/3.7.7/linux-x86_64_gcc-11.4/include/python3.7m",
+		"/home/users/ecoelho/visit3.4.0/src/avt/IVP",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Plotter",
+		"/home/users/ecoelho/visit3.4.0/src/avt/QtVisWindow",
+		"/home/users/ecoelho/visit3.4.0/src/avt/View",
+		"/home/users/ecoelho/visit3.4.0/src/avt/VisWindow/Colleagues",
+		"/home/users/ecoelho/visit3.4.0/src/avt/VisWindow/Interactors",
+		"/home/users/ecoelho/visit3.4.0/src/avt/VisWindow/Proxies",
+		"/home/users/ecoelho/visit3.4.0/src/avt/VisWindow/Tools",
+		"/home/users/ecoelho/visit3.4.0/src/gui",
+		"/home/users/ecoelho/visit3.4.0/src/viewer/core",
+		"/home/users/ecoelho/visit3.4.0/src/viewer/main",
+		"/home/users/ecoelho/visit3.4.0/src/viewer/main/ui",
+		"/home/users/ecoelho/visit3.4.0/src/viewer/proxy",
+		"/home/users/ecoelho/visit3.4.0/src/viewer/rpc",
+		"/home/users/ecoelho/visit3.4.0/src/winutil",
+		"/home/users/ecoelho/visit3.4.0/src/visitpy/common",
+		"/home/users/ecoelho/visit3.4.0/src/visitpy/visitpy",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/Abstract",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/CMFE",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/Conditional",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/Derivations",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/General",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/ImageProcessing",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/Management",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/Math",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/MeshQuality",
+		"/home/users/ecoelho/visit3.4.0/src/avt/Expressions/TimeIterators",
+		"/home/users/ecoelho/visit3.4.0/src/mdserver/proxy",
+		"/home/users/ecoelho/visit3.4.0/src/mdserver/rpc",
+		"/home/users/ecoelho/visit3.4.0/src/common/comm",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Database",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Pipeline",
+		"/home/users/ecoelho/visit3.4.0/src/common/Exceptions/Plotter",
+		"/home/users/ecoelho/visit3.4.0/src/common/expr",
+		"/home/users/ecoelho/visit3.4.0/src/common/misc",
+		"/home/users/ecoelho/visit3.4.0/src/common/parser",
+		"/home/users/ecoelho/visit3.4.0/src/common/plugin",
+		"/home/users/ecoelho/visit3.4.0/src/common/proxybase",
+		"/home/users/ecoelho/visit3.4.0/src/common/state",
+		"/home/users/ecoelho/visit3.4.0/src/common/utility",
+		"/home/users/ecoelho/visit3.4.0/src/avt/DBAtts/MetaData",
+		"/home/users/ecoelho/visit3.4.0/src/avt/DBAtts/SIL",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtCore",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/mkspecs/linux-g++-64",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtGui",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtWidgets",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtUiTools",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtOpenGL",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtNetwork",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtXml",
+		"/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/include/QtPrintSupport",
+		"/usr/include/c++/11",
+		"/usr/include/x86_64-linux-gnu/c++/11",
+		"/usr/include/c++/11/backward",
+		"/usr/lib/gcc/x86_64-linux-gnu/11/include",
+		"/usr/local/include",
+		"/usr/include/x86_64-linux-gnu",
+		"/usr/include"
+	],
+	"MOC_MACRO_NAMES" : [ "Q_OBJECT", "Q_GADGET", "Q_NAMESPACE", "Q_NAMESPACE_EXPORT" ],
+	"MOC_OPTIONS" : [],
+	"MOC_PATH_PREFIX" : false,
+	"MOC_PREDEFS_CMD" : 
+	[
+		"/bin/g++",
+		"-dM",
+		"-E",
+		"-c",
+		"/home/users/hank/third_party/cmake/3.24.3/linux-x86_64_gcc-11.4/share/cmake-3.24/Modules/CMakeCXXCompilerABI.cpp"
+	],
+	"MOC_PREDEFS_FILE" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/GStaggerOperator_autogen/moc_predefs.h",
+	"MOC_RELAXED_MODE" : false,
+	"MOC_SKIP" : [],
+	"MULTI_CONFIG" : false,
+	"PARALLEL" : 32,
+	"PARSE_CACHE_FILE" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/CMakeFiles/GStaggerOperator_autogen.dir/ParseCache.txt",
+	"QT_MOC_EXECUTABLE" : "/home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/bin/moc",
+	"QT_UIC_EXECUTABLE" : "",
+	"QT_VERSION_MAJOR" : 5,
+	"QT_VERSION_MINOR" : 14,
+	"SETTINGS_FILE" : "/home/users/ecoelho/visit3.4.0/build/operators/Stagger/CMakeFiles/GStaggerOperator_autogen.dir/AutogenUsed.txt",
+	"SOURCES" : 
+	[
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/QvisStaggerWindow.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerAttributes.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerCommonPluginInfo.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerGUIPluginInfo.C",
+			"Mu",
+			null
+		],
+		[
+			"/home/users/ecoelho/visit3.4.0/src/operators/Stagger/StaggerPluginInfo.C",
+			"Mu",
+			null
+		]
+	],
+	"VERBOSITY" : 0
+}

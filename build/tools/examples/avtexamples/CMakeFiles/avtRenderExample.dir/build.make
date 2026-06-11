@@ -99,6 +99,8 @@ exe/avtRenderExample: /home/users/hank/third_party/zlib/1.2.11/linux-x86_64_gcc-
 exe/avtRenderExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/avtRenderExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/avtRenderExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/avtRenderExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/avtRenderExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/avtRenderExample: lib/libavtplotter_ser.so
 exe/avtRenderExample: lib/libavtfilters_ser.so
 exe/avtRenderExample: lib/libavtdatabase_ser.so

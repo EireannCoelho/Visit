@@ -11,8 +11,8 @@
 #include <vtkCell.h>
 #include <vtkCellData.h>
 #include <vtkDataSet.h>
+#include <vtkIdTypeArray.h>
 #include <vtkPointData.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkVisItUtility.h>
 
 
@@ -91,7 +91,7 @@ avtActualZoneCoordsQuery::Execute(vtkDataSet *ds, const int dom)
         pickedZone = pickAtts.GetRealElementNumber();
     }
     int topoDim = GetInput()->GetInfo().GetAttributes().GetTopologicalDimension();
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         ds->GetCellData()->GetArray("avtOriginalCellNumbers")); 
 
     if (!origCells && topoDim == 0)
@@ -100,20 +100,20 @@ avtActualZoneCoordsQuery::Execute(vtkDataSet *ds, const int dom)
         // This may seem strange, but for Vector plots, the array
         // gets shifted to the point data.
         // 
-        origCells = vtkUnsignedIntArray::SafeDownCast(
+        origCells = vtkIdTypeArray::SafeDownCast(
             ds->GetPointData()->GetArray("avtOriginalCellNumbers"));
     }
 
     if (origCells)
     {
         int nc = origCells->GetNumberOfComponents();
-        int nt = origCells->GetNumberOfTuples();
-        int nels = nt * nc;
+        vtkIdType nt = origCells->GetNumberOfTuples();
+        vtkIdType nels = nt * nc;
         int comp = nc -1;
-        unsigned int *cellptr = origCells->GetPointer(0);
-        for (int i = comp; i < nels; i+=nc)
+        vtkIdType *cellptr = origCells->GetPointer(0);
+        for (vtkIdType i = comp; i < nels; i+=nc)
         {
-            if (cellptr[i] == (unsigned int)pickedZone)
+            if (cellptr[i] == (vtkIdType)pickedZone)
             {
                 actualId = i/nc;
                 break;

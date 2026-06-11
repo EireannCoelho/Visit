@@ -35,7 +35,6 @@
 #include <vtkStreamingDemandDrivenPipeline.h>
 #include <vtkStructuredGrid.h>
 #include <vtkUnsignedCharArray.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkUnstructuredGrid.h>
 #include <vtkVisItUtility.h>
 
@@ -116,7 +115,7 @@ static bool TetIsInverted(const int *siloTetrahedron,
 
 static void ArbInsertArbitrary(vtkUnstructuredGrid *ugrid,
     int nsdims, DBphzonelist *phzl, int gz, const vector<int> &nloffs,
-    const vector<int> &floffs, unsigned int ocdata[2],
+    const vector<int> &floffs, vtkIdType ocdata[2],
     vector<int> *cellReMap, vector<int> *nodeReMap);
 
 static string GuessCodeNameFromTopLevelVars(DBfile *dbfile);
@@ -9991,11 +9990,11 @@ avtSiloFileFormat::GetUnstructuredMesh(DBfile *dbfile, const char *mn,
     if (rv->GetNumberOfPoints() > um->nnodes)
     {
         int numCurrentNodes = rv->GetNumberOfPoints();
-        vtkIntArray *origNodes = vtkIntArray::New();
+        vtkIdTypeArray *origNodes = vtkIdTypeArray::New();
         origNodes->SetName("avtOriginalNodeNumbers");
         origNodes->SetNumberOfComponents(2);
         origNodes->SetNumberOfTuples(numCurrentNodes);
-        int *ptr = origNodes->GetPointer(0);
+        vtkIdType *ptr = origNodes->GetPointer(0);
         for (int i = 0; i < um->nnodes; ++i)
         {
             *ptr = domain;
@@ -10554,7 +10553,7 @@ avtSiloFileFormat::ReadInConnectivity(vtkUnstructuredGrid *ugrid,
         // Go ahead and add an empty avtOriginalCellNumbers array now.
         // We'll populate it below.
         //
-        vtkUnsignedIntArray *oca = vtkUnsignedIntArray::New();
+        vtkIdTypeArray *oca = vtkIdTypeArray::New();
         oca->SetName("avtOriginalCellNumbers");
         oca->SetNumberOfComponents(2);
         ugrid->GetCellData()->AddArray(oca);
@@ -10573,8 +10572,8 @@ avtSiloFileFormat::ReadInConnectivity(vtkUnstructuredGrid *ugrid,
                 j++;
                 continue;
             }
-            unsigned int ocdata[2] = {static_cast<unsigned int>(domain),
-                                      static_cast<unsigned int>(i)};
+            vtkIdType ocdata[2] = {static_cast<vtkIdType>(domain),
+                                   static_cast<vtkIdType>(i)};
             oca->InsertNextTypedTuple(ocdata);
             cellReMap->push_back(i);
         }
@@ -10771,7 +10770,7 @@ QuadFaceIsTwisted(vtkUnstructuredGrid *ugrid, int *nids)
 //
 // ****************************************************************************
 static void
-ArbInsertTriangle(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertTriangle(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     vtkIdType ids[3];
@@ -10780,7 +10779,7 @@ ArbInsertTriangle(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
     ids[2] = (vtkIdType)nids[2];
 
     ugrid->InsertNextCell(VTK_TRIANGLE, 3, ids);
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10795,7 +10794,7 @@ ArbInsertTriangle(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
 //
 // ****************************************************************************
 static void
-ArbInsertQuadrilateral(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertQuadrilateral(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     vtkIdType ids[4];
@@ -10812,7 +10811,7 @@ ArbInsertQuadrilateral(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdat
     }
 
     ugrid->InsertNextCell(VTK_QUAD, 4, ids);
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10827,7 +10826,7 @@ ArbInsertQuadrilateral(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdat
 //
 // ****************************************************************************
 static void
-ArbInsertTet(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertTet(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     // Use the 'TetIsInverted' method here to determine whether this tet
@@ -10847,7 +10846,7 @@ ArbInsertTet(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
     ids[3] = (vtkIdType)nids[3];
 
     ugrid->InsertNextCell(VTK_TETRA, 4, ids);
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10862,7 +10861,7 @@ ArbInsertTet(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
 //
 // ****************************************************************************
 static void
-ArbInsertPyramid(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertPyramid(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     // The nodes of the pyramid are given in the order that the
@@ -10905,7 +10904,7 @@ ArbInsertPyramid(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
         ids[4] = (vtkIdType)nids[4];
         ugrid->InsertNextCell(VTK_PYRAMID, 5, ids);
     }
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10920,7 +10919,7 @@ ArbInsertPyramid(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
 //
 // ****************************************************************************
 static void
-ArbInsertWedge(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertWedge(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     vtkIdType ids[6];
@@ -10932,7 +10931,7 @@ ArbInsertWedge(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
     ids[5] = (vtkIdType)nids[5];
 
     ugrid->InsertNextCell(VTK_WEDGE, 6, ids);
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10947,7 +10946,7 @@ ArbInsertWedge(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
 //
 // ****************************************************************************
 static void
-ArbInsertHex(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
+ArbInsertHex(vtkUnstructuredGrid *ugrid, int *nids, vtkIdType ocdata[2],
     vector<int> *cellReMap)
 {
     vtkIdType ids[8];
@@ -10961,7 +10960,7 @@ ArbInsertHex(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
     ids[7] = (vtkIdType)nids[7];
 
     ugrid->InsertNextCell(VTK_HEXAHEDRON, 8, ids);
-    vtkUnsignedIntArray *oca = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *oca = vtkIdTypeArray::SafeDownCast(
         ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"));
     oca->InsertNextTypedTuple(ocdata);
     cellReMap->push_back(ocdata[1]);
@@ -10996,7 +10995,7 @@ ArbInsertHex(vtkUnstructuredGrid *ugrid, int *nids, unsigned int ocdata[2],
 // ****************************************************************************
 static void
 ArbInsertArbitrary(vtkUnstructuredGrid *ugrid, int nsdims, DBphzonelist *phzl, int gz,
-    const vector<int> &nloffs, const vector<int> &floffs, unsigned int ocdata[2],
+    const vector<int> &nloffs, const vector<int> &floffs, vtkIdType ocdata[2],
     vector<int> *cellReMap, vector<int> *nodeReMap)
 {
     //
@@ -11206,7 +11205,7 @@ avtSiloFileFormat::ReadInArbConnectivity(const char *meshname,
     bool origCellNumbersAdded = false;
     if (!ugrid->GetCellData()->GetArray("avtOriginalCellNumbers"))
     {
-        vtkUnsignedIntArray *oca = vtkUnsignedIntArray::New();
+        vtkIdTypeArray *oca = vtkIdTypeArray::New();
         oca->SetName("avtOriginalCellNumbers");
         oca->SetNumberOfComponents(2);
         ugrid->GetCellData()->AddArray(oca);
@@ -11276,8 +11275,8 @@ avtSiloFileFormat::ReadInArbConnectivity(const char *meshname,
         else
             fcnt = phzl->nodecnt[gz];
 
-        unsigned int ocdata[2] = {static_cast<unsigned int>(domain), 
-                                  static_cast<unsigned int>(gz+gzOffset)};
+        vtkIdType ocdata[2] = {static_cast<vtkIdType>(domain), 
+                               static_cast<vtkIdType>(gz+gzOffset)};
 
         if (((nsdims == 3) && (fcnt == 3 || // Must be tri
                                fcnt == 4 || // Maybe tet or quad

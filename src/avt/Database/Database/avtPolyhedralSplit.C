@@ -4,7 +4,7 @@
 
 #include <avtPolyhedralSplit.h>
 #include <vtkDataArray.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <map>
 
 #include <DebugStream.h>
@@ -301,7 +301,7 @@ avtPolyhedralSplit::ExpandDataArray(vtkDataArray *input, bool zoneCent,
 vtkDataArray *
 avtPolyhedralSplit::CreateOriginalCells(int domain, int normalCellCount) const
 {
-    vtkUnsignedIntArray *originalCells = vtkUnsignedIntArray::New();
+    vtkIdTypeArray *originalCells = vtkIdTypeArray::New();
     originalCells->SetNumberOfComponents(2);
     int bloat = 0;
     int polyhedralCellCount = (int)polyhedralSplit.size()/2;
@@ -311,7 +311,7 @@ avtPolyhedralSplit::CreateOriginalCells(int domain, int normalCellCount) const
     originalCells->SetName("avtOriginalCellNumbers");
 
     int phIndex = 0;
-    unsigned int *oc = (unsigned int *)originalCells->GetVoidPointer(0);
+    vtkIdType *oc = (vtkIdType *)originalCells->GetVoidPointer(0);
     int allCells = normalCellCount + polyhedralCellCount;
     for(int origCell = 0; origCell < allCells; ++origCell)
     {

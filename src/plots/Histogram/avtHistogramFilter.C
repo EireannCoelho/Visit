@@ -14,7 +14,7 @@
 #include <vtkPointData.h>
 #include <vtkPointDataToCellData.h>
 #include <vtkPolyData.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 
 #include <PickAttributes.h>
 #include <PickVarInfo.h>
@@ -1011,7 +1011,7 @@ avtHistogramFilter::ArrayVarExecute(vtkDataSet *inDS, int chunk)
             EXCEPTION0(ImproperUseException);
     }
 
-    vtkUnsignedIntArray *cid = (vtkUnsignedIntArray *) 
+    vtkIdTypeArray *cid = (vtkIdTypeArray *) 
                        inDS->GetCellData()->GetArray("avtOriginalCellNumbers");
     if (cid == NULL)
     {
@@ -1021,7 +1021,7 @@ avtHistogramFilter::ArrayVarExecute(vtkDataSet *inDS, int chunk)
     }
     int ncomps = cid->GetNumberOfComponents();
     int compOffset = ncomps-1; // 0 if 1 comp, 1 if 2 comps
-    unsigned int *ptr = cid->GetPointer(0);
+    vtkIdType *ptr = cid->GetPointer(0);
 
     // Pick returns with cell origin, but avtOriginalCellNumbers does not
     // have a cell origin.  So subtract it off here.
@@ -1031,7 +1031,7 @@ avtHistogramFilter::ArrayVarExecute(vtkDataSet *inDS, int chunk)
     int ncells = inDS->GetNumberOfCells();
     for (int i = 0 ; i < ncells ; i++)
     {
-        if (ptr[ncomps*i + compOffset] == (size_t)zone)
+        if (ptr[ncomps*i + compOffset] == (vtkIdType)zone)
         {
             workingNumBins = arr->GetNumberOfComponents();
             double *vals = new double[workingNumBins];

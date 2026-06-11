@@ -440,7 +440,9 @@ avtZoneIdNamedSelection::GetMatchingIds(vtkDataSet *ds,
     }
 
     vtkIdType nvals = idData->GetNumberOfTuples();
-    unsigned int *ptr = (unsigned int *)idData->GetVoidPointer(0);
+    // avtOriginalCellNumbers is a vtkIdTypeArray (signed 64-bit), so read it
+    // through a vtkIdType* to match its in-memory layout.
+    vtkIdType *ptr = (vtkIdType *)idData->GetVoidPointer(0);
     if(ptr == NULL || idData->GetNumberOfComponents() != 2)
     {
         EXCEPTION0(ImproperUseException);
@@ -574,13 +576,15 @@ avtZoneIdNamedSelection::Append(vtkDataSet *ds)
         return;
 
     vtkIdType nvals = arr->GetNumberOfTuples();
-    unsigned int *ptr = (unsigned int *)arr->GetVoidPointer(0);
+    // avtOriginalCellNumbers is a vtkIdTypeArray (signed 64-bit), so read it
+    // through a vtkIdType* to match its in-memory layout.
+    vtkIdType *ptr = (vtkIdType *)arr->GetVoidPointer(0);
 
     // We have original cell numbers so add them to the selection.
     for (vtkIdType j = 0 ; j < nvals ; j++)
     {
-        domId.push_back(*ptr++);
-        zoneId.push_back(*ptr++);
+        domId.push_back((int)*ptr++);
+        zoneId.push_back((int)*ptr++);
     }
 }
 

@@ -41,7 +41,7 @@
     // If the data array is empty then try and get the node numbers so we can
     // label the node numbers using the original node numbers.
     //
-    vtkIntArray *originalNodes = 0;
+    vtkIdTypeArray *originalNodes = 0;
     if(data == 0 && atts.GetVarType() == LabelAttributes::LABEL_VT_VECTOR_VAR)
     {
         data = input->GetPointData()->GetVectors();
@@ -54,15 +54,15 @@
         {
             debug3 << "NodeLabels_body could not find LabelFilterOriginalNodeNumbers" << endl;
         }
-        else if(!tmpNodes->IsA("vtkIntArray"))
+        else if(!tmpNodes->IsA("vtkIdTypeArray"))
         {
             debug3 << "NodeLabels_body found LabelFilterOriginalNodeNumbers but it "
-                      "was not a vtkIntArray. It was a " << tmpNodes->GetClassName() << endl;
+                      "was not a vtkIdTypeArray. It was a " << tmpNodes->GetClassName() << endl;
         }
         else
         {
             debug3 << "NodeLabels_body setting originalNodes=data." << endl;
-            originalNodes = (vtkIntArray *)tmpNodes;
+            originalNodes = (vtkIdTypeArray *)tmpNodes;
         }
     }
 
@@ -332,8 +332,8 @@ debug3 << "Labelling nodes with original node indices: "
                 {
                     // const float *vert = p->GetPoint(id);
                     BEGIN_LABEL
-                        unsigned int realNodeId = originalNodes->GetValue(id);
-                        if(realNodeId == (unsigned int)-1)
+                        vtkIdType realNodeId = originalNodes->GetValue(id);
+                        if(realNodeId == -1)
                         {
                             CREATE_LABEL(labelString, this->MaxLabelSize, " ");
                         }
@@ -354,8 +354,8 @@ debug3 << "Labelling nodes with original node indices: "
                 {
                     // const float *vert = p->GetPoint(id);
                     BEGIN_LABEL
-                        unsigned int realNodeId = originalNodes->GetValue(id);
-                        if(realNodeId == (unsigned int)-1)
+                        vtkIdType realNodeId = originalNodes->GetValue(id);
+                        if(realNodeId == -1)
                         {
                             CREATE_LABEL(labelString, this->MaxLabelSize, " ");
                         }
@@ -382,14 +382,14 @@ debug3 << "Labelling nodes with original node indices: "
             {
                 // const float *vert = p->GetPoint(id);
                 BEGIN_LABEL
-                    unsigned int realNodeId = originalNodes->GetValue(id);
-                    if(realNodeId == (unsigned int)-1)
+                    vtkIdType realNodeId = originalNodes->GetValue(id);
+                    if(realNodeId == -1)
                     {
                         CREATE_LABEL(labelString, this->MaxLabelSize, " ");
                     }
                     else
                     {
-                        CREATE_LABEL(labelString, this->MaxLabelSize, "%lld", realNodeId + this->NodeOrigin);
+                        CREATE_LABEL(labelString, this->MaxLabelSize, "%lld", (long long)(realNodeId + this->NodeOrigin));
                     }
                 END_LABEL
             }

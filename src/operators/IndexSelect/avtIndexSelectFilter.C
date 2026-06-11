@@ -20,6 +20,7 @@
 #include <vtkDataSetRemoveGhostCells.h>
 #include <vtkDataSetWriter.h>
 #include <vtkMaskPoints.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 #include <vtkPointData.h>
 #include <vtkPolyData.h>
@@ -576,7 +577,7 @@ avtIndexSelectFilter::ExecuteData(avtDataRepresentation *in_dr)
         // was material selected.  We should have passed enough clues
         // downstream to figure out what happened.
         //
-        vtkUnsignedIntArray *origZones = (vtkUnsignedIntArray *)
+        vtkIdTypeArray *origZones = (vtkIdTypeArray *)
                                          in_ds->GetCellData()->
                                          GetArray("avtOriginalCellNumbers"); 
         if (origZones == NULL)
@@ -659,7 +660,7 @@ avtIndexSelectFilter::ExecuteData(avtDataRepresentation *in_dr)
         int comp = ncomps-1;
         for (int i = 0 ; i < ncells ; i++)
         {
-            int cell_id = (int) origZones->GetComponent(i, comp);
+            vtkIdType cell_id = (vtkIdType) origZones->GetComponent(i, comp);
             int x = cell_id % (d[0]-1);
             int y = (cell_id / (d[0]-1)) % (d[1]-1);
             int z = cell_id / ((d[0]-1)*(d[1]-1));

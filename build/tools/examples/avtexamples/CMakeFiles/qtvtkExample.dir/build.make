@@ -154,6 +154,8 @@ exe/qtvtkExample: /home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/l
 exe/qtvtkExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/qtvtkExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/qtvtkExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/qtvtkExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/qtvtkExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/qtvtkExample: /home/users/hank/third_party/qt/5.14.2/linux-x86_64_gcc-11.4/lib/libQt5Core.so.5.14.2
 exe/qtvtkExample: tools/examples/avtexamples/CMakeFiles/qtvtkExample.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable ../../../exe/qtvtkExample"

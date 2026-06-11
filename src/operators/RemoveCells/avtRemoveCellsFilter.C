@@ -15,7 +15,7 @@
 #include <vtkDataSet.h>
 #include <vtkGenericCell.h>
 #include <vtkPointData.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkUnstructuredGrid.h>
 #include <vtkVisItUtility.h>
 
@@ -161,9 +161,9 @@ avtRemoveCellsFilter::ExecuteData(avtDataRepresentation *in_dr)
     ug->Allocate(nCells);
     outCD->CopyAllocate(inCD);
 
-    vtkUnsignedIntArray *origCellArr = 
-                (vtkUnsignedIntArray *)inCD->GetArray("avtOriginalCellNumbers");
-    unsigned int * origCellNums = NULL;
+    vtkIdTypeArray *origCellArr = 
+                (vtkIdTypeArray *)inCD->GetArray("avtOriginalCellNumbers");
+    vtkIdType * origCellNums = NULL;
     if (origCellArr)
         origCellNums = origCellArr->GetPointer(0); 
    
@@ -177,7 +177,7 @@ avtRemoveCellsFilter::ExecuteData(avtDataRepresentation *in_dr)
         //
         if (origCellNums)
         {
-            if (cells[cIndex] == (int)origCellNums[1 + 2 * i])
+            if (cells[cIndex] == (vtkIdType)origCellNums[1 + 2 * i])
             {
                 ++cIndex;
                 continue;

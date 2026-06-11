@@ -31,7 +31,7 @@
 #include <vtkPointData.h>
 #include <vtkPointDataToCellData.h>
 #include <vtkRectilinearGrid.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 
 #include <float.h>
 
@@ -2016,13 +2016,13 @@ CQDomainZoneIdSelection::CreateSelectedDataset(const std::string &idVariable) co
     rgrid->SetXCoordinates(x);
     x->Delete();
 
-    // Store the map keys as avtOriginalCellNumbers.
-    vtkUnsignedIntArray *ids = vtkUnsignedIntArray::New();
+    // Store the map keys as avtOriginalCellNumbers (a vtkIdTypeArray).
+    vtkIdTypeArray *ids = vtkIdTypeArray::New();
     ids->SetName(idVariable.c_str());
     ids->SetNumberOfComponents(2);
     ids->SetNumberOfTuples(size());
 
-    unsigned int *ptr = (unsigned int *)ids->GetVoidPointer(0);
+    vtkIdType *ptr = (vtkIdType *)ids->GetVoidPointer(0);
 
     for(const_iterator it = begin(); it != end(); ++it)
     {
@@ -2060,11 +2060,14 @@ CQDomainZoneId
 CQDomainZoneIdSelection::CellIdentifierFromTuple(vtkDataArray *arr,
                                                  vtkIdType cellid) const
 {
-    const unsigned int *ptr = (const unsigned int *)arr->GetVoidPointer(0);
+    // avtOriginalCellNumbers is a vtkIdTypeArray (signed 64-bit), so read it
+    // through a vtkIdType* to match its in-memory layout.
+    const vtkIdType *ptr = (const vtkIdType *)arr->GetVoidPointer(0);
 
     // debug5 << "CQDomainZoneId  " << cellid << "  "
     //        << ptr[cellid*2] << "  " << ptr[cellid*2+1] << std::endl;
-    return CQDomainZoneId(ptr[cellid*2], ptr[cellid*2+1]);
+    return CQDomainZoneId((unsigned int)ptr[cellid*2],
+                          (unsigned int)ptr[cellid*2+1]);
 }
 
 // ****************************************************************************

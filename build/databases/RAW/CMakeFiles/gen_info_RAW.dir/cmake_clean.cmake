@@ -1,0 +1,8 @@
+file(REMOVE_RECURSE
+  "CMakeFiles/gen_info_RAW"
+)
+
+# Per-language clean rules from dependency scanning.
+foreach(lang )
+  include(CMakeFiles/gen_info_RAW.dir/cmake_clean_${lang}.cmake OPTIONAL)
+endforeach()

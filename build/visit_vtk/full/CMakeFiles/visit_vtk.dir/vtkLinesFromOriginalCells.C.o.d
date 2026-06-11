@@ -278,6 +278,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkLinesFromOriginalCells.C.o: \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPointData.h \
+ /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnsignedIntArray.h \
  /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/vtkVisItUtility.h \
  /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/visit_vtk_light_exports.h \

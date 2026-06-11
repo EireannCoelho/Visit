@@ -273,6 +273,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkReduceFilter.C.o: \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDataSet.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDoubleArray.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkFloatArray.h \
+ /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformation.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \

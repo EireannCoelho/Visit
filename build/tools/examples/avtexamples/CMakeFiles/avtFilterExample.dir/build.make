@@ -98,6 +98,8 @@ exe/avtFilterExample: /home/users/hank/third_party/zlib/1.2.11/linux-x86_64_gcc-
 exe/avtFilterExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/avtFilterExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/avtFilterExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/avtFilterExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/avtFilterExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/avtFilterExample: lib/libavtdatabase_ser.so
 exe/avtFilterExample: lib/libavtmir_ser.so
 exe/avtFilterExample: lib/libvisit_verdict.so

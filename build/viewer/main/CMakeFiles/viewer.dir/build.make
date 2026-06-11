@@ -776,6 +776,8 @@ lib/libviewer.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/l
 lib/libviewer.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 lib/libviewer.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 lib/libviewer.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+lib/libviewer.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+lib/libviewer.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 lib/libviewer.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/lib/libvtkIOImage-8.1.so.1
 lib/libviewer.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/lib/libvtktiff-8.1.so.1
 lib/libviewer.so: /usr/lib/x86_64-linux-gnu/libm.so

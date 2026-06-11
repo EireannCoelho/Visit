@@ -17,15 +17,14 @@
 #include <vtkCellData.h>
 #include <vtkIdList.h>
 #include <vtkInformation.h>
+#include <vtkIdTypeArray.h>
 #include <vtkInformationVector.h>
-#include <vtkIntArray.h>
 #include <vtkObjectFactory.h>
 #include <vtkPolyDataOnionPeelFilter.h>
 #include <vtkPointData.h>
 #include <vtkRectilinearGrid.h>
 #include <vtkStructuredGrid.h>
 #include <vtkPolyData.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkVisItUtility.h>
 
 // ****************************************************************************
@@ -326,12 +325,12 @@ vtkPolyDataOnionPeelFilter::Initialize()
             }
             nodes->Delete();
             neighbors->Delete();
-            vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+            vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
                 input->GetCellData()->GetArray("avtOriginalCellNumbers"));
 
             if (origCells)
             {
-                unsigned int *oc = origCells->GetPointer(0);
+                vtkIdType *oc = origCells->GetPointer(0);
                 int nc = origCells->GetNumberOfComponents();
                 int comp = nc -1;
                 vtkIdList *origIds = vtkIdList::New();
@@ -448,12 +447,12 @@ vtkPolyDataOnionPeelFilter::Grow()
         {
             if (this->ReconstructOriginalCells)
             {
-                vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+                vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
                   input->GetCellData()->GetArray("avtOriginalCellNumbers"));
 
                 if (origCells)
                 {
-                    unsigned int *oc = origCells->GetPointer(0);
+                    vtkIdType *oc = origCells->GetPointer(0);
                     int nc = origCells->GetNumberOfComponents();
                     int comp = nc -1;
                     vtkIdList *origIds = vtkIdList::New();
@@ -973,19 +972,19 @@ void
 vtkPolyDataOnionPeelFilter::FindCellsCorrespondingToOriginal(
     int orig, vtkIdList *group)
 {
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         input->GetCellData()->GetArray("avtOriginalCellNumbers"));
 
     if (origCells)
     {
-        unsigned int *oc = origCells->GetPointer(0);
+        vtkIdType *oc = origCells->GetPointer(0);
         int nc = origCells->GetNumberOfComponents();
         int n = origCells->GetNumberOfTuples() *nc;
         int comp = nc -1;
         for (int i = comp; i < n; i+=nc )
         {
             int id = i / nc;
-            if (oc[i] == (unsigned int)orig && group->IsId(id) == -1)
+            if (oc[i] == (vtkIdType)orig && group->IsId(id) == -1)
                 group->InsertNextId(id);
         }
     }
@@ -1021,12 +1020,12 @@ void
 vtkPolyDataOnionPeelFilter::FindCellsCorrespondingToOriginal(
     vtkIdList *origs, vtkIdList *group)
 {
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         input->GetCellData()->GetArray("avtOriginalCellNumbers"));
 
     if (origCells)
     {
-        unsigned int *oc = origCells->GetPointer(0);
+        vtkIdType *oc = origCells->GetPointer(0);
         int nc = origCells->GetNumberOfComponents();
         int n = origCells->GetNumberOfTuples()*nc;
         int comp = nc -1;
@@ -1069,12 +1068,12 @@ void
 vtkPolyDataOnionPeelFilter::FindNodesCorrespondingToOriginal(
     int orig, vtkIdList *group)
 {
-    vtkIntArray *origNodes = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::SafeDownCast(
         input->GetPointData()->GetArray("avtOriginalNodeNumbers"));
 
     if (origNodes)
     {
-        int *on = origNodes->GetPointer(0);
+        vtkIdType *on = origNodes->GetPointer(0);
         int nc = origNodes->GetNumberOfComponents();
         int n = origNodes->GetNumberOfTuples() *nc;
         int comp = nc -1;

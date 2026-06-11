@@ -391,6 +391,8 @@ exe/mcurvit: lib/libvisit_vtk_offscreen.so
 exe/mcurvit: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/mcurvit: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/mcurvit: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/mcurvit: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/mcurvit: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/mcurvit: tools/examples/mcurvit/CMakeFiles/mcurvit.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_17) "Linking CXX executable ../../../exe/mcurvit"
 	cd /home/users/ecoelho/visit3.4.0/build/tools/examples/mcurvit && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/mcurvit.dir/link.txt --verbose=$(VERBOSE)

@@ -862,6 +862,8 @@ lib/libviewercore_ser.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gc
 lib/libviewercore_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 lib/libviewercore_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 lib/libviewercore_ser.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+lib/libviewercore_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+lib/libviewercore_ser.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 lib/libviewercore_ser.so: viewer/core/CMakeFiles/viewercore_ser.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_50) "Linking CXX shared library ../../lib/libviewercore_ser.so"
 	cd /home/users/ecoelho/visit3.4.0/build/viewer/core && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/viewercore_ser.dir/link.txt --verbose=$(VERBOSE)

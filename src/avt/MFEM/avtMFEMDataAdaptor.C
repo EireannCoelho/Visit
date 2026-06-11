@@ -9,7 +9,6 @@
 // vtk includes
 //-----------------------------------------------------------------------------
 #include <vtkDoubleArray.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkUnstructuredGrid.h>
 #include <vtkFloatArray.h>
 #include <vtkCellArray.h>
@@ -182,9 +181,9 @@ avtMFEMDataAdaptor::LegacyRefineMeshToVTK(mfem::Mesh *mesh,
     res_ds->Allocate(neles);
 
     // Make some original cell ids so we can try to eliminate the mesh lines.
-    std::vector<unsigned int> originalCells;
+    std::vector<vtkIdType> originalCells;
     originalCells.reserve(neles * 2);
-    unsigned int udomain = static_cast<unsigned int>(domain);
+    vtkIdType udomain = static_cast<vtkIdType>(domain);
     bool doOriginalCells = true;
     
     pt_idx=0;
@@ -218,17 +217,17 @@ avtMFEMDataAdaptor::LegacyRefineMeshToVTK(mfem::Mesh *mesh,
             ele_cell->Delete();
 
             originalCells.push_back(udomain);
-            originalCells.push_back(static_cast<unsigned int>(i));
+            originalCells.push_back(static_cast<vtkIdType>(i));
         }
         pt_idx += refined_geo->RefPts.GetNPoints();
     }
 
-    vtkUnsignedIntArray *ocn = vtkUnsignedIntArray::New();
+    vtkIdTypeArray *ocn = vtkIdTypeArray::New();
     ocn->SetName("avtOriginalCellNumbers");
     ocn->SetNumberOfComponents(2);
     ocn->SetNumberOfTuples(originalCells.size()/2);
     memcpy(ocn->GetVoidPointer(0), &originalCells[0],
-           sizeof(unsigned int) * originalCells.size());
+           sizeof(vtkIdType) * originalCells.size());
     res_ds->GetCellData()->AddArray(ocn);
     ocn->Delete();
 
@@ -425,12 +424,12 @@ avtMFEMDataAdaptor::RefineMeshToVTK(mfem::Mesh *mesh,
 
     int lor_nelems = lo_mesh.GetNE();
 
-    vtkUnsignedIntArray *orig_cell_ids = vtkUnsignedIntArray::New();
+    vtkIdTypeArray *orig_cell_ids = vtkIdTypeArray::New();
     orig_cell_ids->SetName("avtOriginalCellNumbers");
     orig_cell_ids->SetNumberOfComponents(2);
     orig_cell_ids->SetNumberOfTuples(lor_nelems);
 
-    unsigned int *orig_cell_ids_ptr = orig_cell_ids->GetPointer(0);
+    vtkIdType *orig_cell_ids_ptr = orig_cell_ids->GetPointer(0);
 
     int orig_cell_ids_idx=0;
     // assoc refined elements with orig element
@@ -443,8 +442,8 @@ avtMFEMDataAdaptor::RefineMeshToVTK(mfem::Mesh *mesh,
 
        for (int j = 0; j < RG.RefGeoms.Size()/nvert; j++)
        {
-           orig_cell_ids_ptr[orig_cell_ids_idx] = static_cast<unsigned int>(domain);
-           orig_cell_ids_ptr[orig_cell_ids_idx+1] = static_cast<unsigned int>(el);
+           orig_cell_ids_ptr[orig_cell_ids_idx] = static_cast<vtkIdType>(domain);
+           orig_cell_ids_ptr[orig_cell_ids_idx+1] = static_cast<vtkIdType>(el);
            orig_cell_ids_idx+=2;
        }
     }

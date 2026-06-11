@@ -313,6 +313,8 @@ plugins/plots/libVVolumePlot.so: lib/libvisit_vtk_offscreen.so
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/lib/libvtkRenderingVolume-8.1.so.1
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/lib/libvtkIOCore-8.1.so.1
 plugins/plots/libVVolumePlot.so: /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/lib/libvtkImagingCore-8.1.so.1

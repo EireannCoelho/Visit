@@ -99,6 +99,8 @@ exe/avtPlotPluginExample: /home/users/hank/third_party/zlib/1.2.11/linux-x86_64_
 exe/avtPlotPluginExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/avtPlotPluginExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/avtPlotPluginExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/avtPlotPluginExample: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/avtPlotPluginExample: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/avtPlotPluginExample: lib/libavtplotter_ser.so
 exe/avtPlotPluginExample: lib/libavtfilters_ser.so
 exe/avtPlotPluginExample: lib/libavtdatabase_ser.so

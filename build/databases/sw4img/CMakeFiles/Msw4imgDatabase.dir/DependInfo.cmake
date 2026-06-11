@@ -1,0 +1,32 @@
+
+# Consider dependencies only in project.
+set(CMAKE_DEPENDS_IN_PROJECT_ONLY OFF)
+
+# The set of languages for which implicit dependencies are needed:
+set(CMAKE_DEPENDS_LANGUAGES
+  )
+
+# The set of dependency files which are needed:
+set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/users/ecoelho/visit3.4.0/src/databases/sw4img/avtsw4imgFileFormat.C" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/avtsw4imgFileFormat.C.o" "gcc" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/avtsw4imgFileFormat.C.o.d"
+  "/home/users/ecoelho/visit3.4.0/src/databases/sw4img/sw4imgCommonPluginInfo.C" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgCommonPluginInfo.C.o" "gcc" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgCommonPluginInfo.C.o.d"
+  "/home/users/ecoelho/visit3.4.0/src/databases/sw4img/sw4imgMDServerPluginInfo.C" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgMDServerPluginInfo.C.o" "gcc" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgMDServerPluginInfo.C.o.d"
+  "/home/users/ecoelho/visit3.4.0/src/databases/sw4img/sw4imgPluginInfo.C" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgPluginInfo.C.o" "gcc" "databases/sw4img/CMakeFiles/Msw4imgDatabase.dir/sw4imgPluginInfo.C.o.d"
+  )
+
+# Targets to which this target links.
+set(CMAKE_TARGET_LINKED_INFO_FILES
+  "/home/users/ecoelho/visit3.4.0/build/avt/Database/CMakeFiles/avtdatabase_ser.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/avt/MIR/CMakeFiles/avtmir_ser.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/third_party_builtin/verdict/CMakeFiles/visit_verdict.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/avt/Pipeline/CMakeFiles/avtpipeline_ser.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/avt/DBAtts/CMakeFiles/avtdbatts.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/avt/Math/CMakeFiles/avtmath.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/visit_vtk/full/CMakeFiles/visit_vtk.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/visit_vtk/lightweight/CMakeFiles/lightweight_visit_vtk.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/common/CMakeFiles/visitcommon.dir/DependInfo.cmake"
+  "/home/users/ecoelho/visit3.4.0/build/third_party_builtin/tess2/CMakeFiles/tess2.dir/DependInfo.cmake"
+  )
+
+# Fortran module output directory.
+set(CMAKE_Fortran_TARGET_MODULE_DIR "")

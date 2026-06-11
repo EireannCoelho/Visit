@@ -194,6 +194,8 @@ exe/multiwindow: lib/libvisit_vtk_offscreen.so
 exe/multiwindow: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/multiwindow: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/multiwindow: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/multiwindow: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/multiwindow: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/multiwindow: tools/examples/embedviewer/CMakeFiles/multiwindow.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Linking CXX executable ../../../exe/multiwindow"
 	cd /home/users/ecoelho/visit3.4.0/build/tools/examples/embedviewer && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/multiwindow.dir/link.txt --verbose=$(VERBOSE)

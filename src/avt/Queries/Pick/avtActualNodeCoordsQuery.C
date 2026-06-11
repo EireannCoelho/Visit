@@ -9,7 +9,7 @@
 #include <avtActualNodeCoordsQuery.h>
 
 #include <vtkDataSet.h>
-#include <vtkIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkPointData.h>
 #include <vtkPoints.h>
 
@@ -87,18 +87,18 @@ avtActualNodeCoordsQuery::Execute(vtkDataSet *ds, const int dom)
         pickedNode = pickAtts.GetRealElementNumber();
     }
 
-    vtkIntArray *origNodes = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::SafeDownCast(
         ds->GetPointData()->GetArray("avtOriginalNodeNumbers")); 
 
     if (origNodes)
     {
         int nc = origNodes->GetNumberOfComponents();
-        int nt = origNodes->GetNumberOfTuples();
-        int nels = nc*nt;
+        vtkIdType nt = origNodes->GetNumberOfTuples();
+        vtkIdType nels = nc*nt;
         int comp = nc -1;
-        int *nodeptr = origNodes->GetPointer(0);
+        vtkIdType *nodeptr = origNodes->GetPointer(0);
 
-        for (int i = comp; i < nels; i+=nc)
+        for (vtkIdType i = comp; i < nels; i+=nc)
         {
             if (nodeptr[i] == pickedNode)
             {

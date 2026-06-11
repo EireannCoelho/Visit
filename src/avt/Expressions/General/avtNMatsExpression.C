@@ -10,6 +10,7 @@
 
 #include <vtkCellData.h>
 #include <vtkDataSet.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 
 #include <avtMaterial.h>
@@ -110,7 +111,7 @@ avtNMatsExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
                << endl;
         return NULL;
     }
-    unsigned int *ptr = (unsigned int *) zn->GetVoidPointer(0);
+    vtkIdType *ptr = (vtkIdType *) zn->GetVoidPointer(0);
     vtkIdType entry_size = zn->GetNumberOfComponents();
     vtkIdType offset = entry_size-1;
 
@@ -126,7 +127,7 @@ avtNMatsExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
         bool shouldSkip = false;
         if (entry_size == 2)
         {
-            if (ptr[entry_size*i + 0] != (unsigned int)currentDomainsIndex)
+            if (ptr[entry_size*i + 0] != (vtkIdType)currentDomainsIndex)
             {
                 nmats = 1;
                 shouldSkip = true;
@@ -134,7 +135,7 @@ avtNMatsExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
         }
         if (!shouldSkip)
         {
-            int zone = ptr[entry_size*i + offset];
+            vtkIdType zone = ptr[entry_size*i + offset];
             if (matlist[zone] >= 0)
             {
                 nmats = 1;

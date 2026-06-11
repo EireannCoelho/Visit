@@ -93,6 +93,8 @@ lib/libvisit_vtk_offscreen.so: visit_vtk/offscreen/CMakeFiles/visit_vtk_offscree
 lib/libvisit_vtk_offscreen.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 lib/libvisit_vtk_offscreen.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 lib/libvisit_vtk_offscreen.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+lib/libvisit_vtk_offscreen.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+lib/libvisit_vtk_offscreen.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 lib/libvisit_vtk_offscreen.so: visit_vtk/offscreen/CMakeFiles/visit_vtk_offscreen.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX shared library ../../lib/libvisit_vtk_offscreen.so"
 	cd /home/users/ecoelho/visit3.4.0/build/visit_vtk/offscreen && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/visit_vtk_offscreen.dir/link.txt --verbose=$(VERBOSE)

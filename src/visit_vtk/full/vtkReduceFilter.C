@@ -9,6 +9,7 @@
 #include <vtkDataSet.h>
 #include <vtkDoubleArray.h>
 #include <vtkFloatArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkInformation.h>
 #include <vtkInformationVector.h>
 #include <vtkObjectFactory.h>
@@ -186,10 +187,10 @@ vtkReduceFilter::RequestData(
     if (origOnly && origCellArr)
     {
       // Find needed size, allocate, and initialize the "found" array
-      int max = 0;
+      vtkIdType max = 0;
       for (int i=0; i<npts; i++)
-        if ((int)origCellArr->GetComponent(i,ccmp) > max)
-          max = (int)origCellArr->GetComponent(i,ccmp);
+        if ((vtkIdType)origCellArr->GetComponent(i,ccmp) > max)
+          max = (vtkIdType)origCellArr->GetComponent(i,ccmp);
       foundcell = new bool[max+1];
       for (int i=0; i<max+1; i++)
         foundcell[i] = false;
@@ -200,12 +201,12 @@ vtkReduceFilter::RequestData(
     int index = 0;
     for (int i = 0 ; i < npts ; i++)
     {
-      int orignode = i;
-      int origcell = -1;
+      vtkIdType orignode = i;
+      vtkIdType origcell = -1;
       if (origNodeArr)
-        orignode = (int)origNodeArr->GetComponent(i,ncmp);
+        orignode = (vtkIdType)origNodeArr->GetComponent(i,ncmp);
       if (origCellArr)
-        origcell = (int)origCellArr->GetComponent(i,ccmp);
+        origcell = (vtkIdType)origCellArr->GetComponent(i,ccmp);
 
       if (origOnly && orignode<0)
         continue;
@@ -267,10 +268,10 @@ vtkReduceFilter::RequestData(
     if (origOnly && origCellArr)
     {
       // Find needed size, allocate, and initialize the "found" array
-      int max = 0;
+      vtkIdType max = 0;
       for (int i=0; i<npts; i++)
-        if ((int)origCellArr->GetComponent(i,ccmp) > max)
-          max = (int)origCellArr->GetComponent(i,ccmp);
+        if ((vtkIdType)origCellArr->GetComponent(i,ccmp) > max)
+          max = (vtkIdType)origCellArr->GetComponent(i,ccmp);
       foundcell = new bool[max+1];
       for (int i=0; i<max+1; i++)
         foundcell[i] = false;
@@ -281,9 +282,9 @@ vtkReduceFilter::RequestData(
     int index = 0;
     for (int i = 0 ; i < ncells ; i++)
     {
-      int origcell = i;
+      vtkIdType origcell = i;
       if (origCellArr)
-        origcell = (int)origCellArr->GetComponent(i,ccmp);
+        origcell = (vtkIdType)origCellArr->GetComponent(i,ccmp);
 
       if (foundcell && (origcell<0 || foundcell[origcell]))
         continue;

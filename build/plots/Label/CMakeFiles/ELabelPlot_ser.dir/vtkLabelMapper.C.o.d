@@ -325,6 +325,7 @@ plots/Label/CMakeFiles/ELabelPlot_ser.dir/vtkLabelMapper.C.o: \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkTextMapper.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkMapper2D.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkTextProperty.h \
+ /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnsignedIntArray.h \
  /home/users/ecoelho/visit3.4.0/src/common/misc/DebugStream.h \
  /home/users/ecoelho/visit3.4.0/src/common/misc/TimingsManager.h \

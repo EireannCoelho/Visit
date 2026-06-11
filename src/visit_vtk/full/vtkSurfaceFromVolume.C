@@ -11,7 +11,6 @@
 #include <vtkCellArray.h>
 #include <vtkCellData.h>
 #include <vtkIdTypeArray.h>
-#include <vtkIntArray.h>
 #include <vtkPointData.h>
 #include <vtkPolyData.h>
 
@@ -142,8 +141,8 @@ ConstructPolyDataHelper(vtkPointData *inPD, vtkCellData *inCD,
     vtkPointData *outPD = output->GetPointData();
     vtkCellData  *outCD = output->GetCellData();
 
-    vtkIntArray *newOrigNodes = NULL;
-    vtkIntArray *origNodes = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *newOrigNodes = NULL;
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::SafeDownCast(
               inPD->GetArray("avtOriginalNodeNumbers"));
 
     //
@@ -155,7 +154,7 @@ ConstructPolyDataHelper(vtkPointData *inPD, vtkCellData *inCD,
     outPD->CopyAllocate(inPD, nOutPts);
     if (origNodes != NULL)
     {
-        newOrigNodes = vtkIntArray::New();
+        newOrigNodes = vtkIdTypeArray::New();
         newOrigNodes->SetNumberOfComponents(origNodes->GetNumberOfComponents());
         newOrigNodes->SetNumberOfTuples(nOutPts);
         newOrigNodes->SetName(origNodes->GetName());

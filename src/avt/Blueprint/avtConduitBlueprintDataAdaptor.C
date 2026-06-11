@@ -1098,7 +1098,7 @@ UnstructuredTopologyToVTKUnstructuredGrid(int domain,
     Node res; // Used as a destination for the generate sides call
 
     vtkUnstructuredGrid *ugrid = vtkUnstructuredGrid::New();
-    vtkUnsignedIntArray *oca = NULL;
+    vtkIdTypeArray *oca = NULL;
 
     if (n_topo.has_path("elements/shape"))
     {
@@ -1115,14 +1115,14 @@ UnstructuredTopologyToVTKUnstructuredGrid(int domain,
 
             unsigned_int_accessor values = d2smap["values"].value();
 
-            oca = vtkUnsignedIntArray::New();
+            oca = vtkIdTypeArray::New();
             oca->SetName("avtOriginalCellNumbers");
             oca->SetNumberOfComponents(2);
 
             for (int i = 0; i < values.number_of_elements(); i ++)
             {
-                unsigned int ocdata[2] = {static_cast<unsigned int>(domain), 
-                                          static_cast<unsigned int>(values[i])};
+                vtkIdType ocdata[2] = {static_cast<vtkIdType>(domain), 
+                                       static_cast<vtkIdType>(values[i])};
                 oca->InsertNextTypedTuple(ocdata);
             }
 

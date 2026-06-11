@@ -22,8 +22,8 @@
 #include <vtkPolyData.h>
 #include <vtkRectilinearGrid.h>
 #include <vtkStreamingDemandDrivenPipeline.h>
+#include <vtkIdTypeArray.h>
 #include <vtkUnsignedCharArray.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkVisItUtility.h>
 
 #include <avtDatasetExaminer.h>
@@ -47,8 +47,8 @@ struct IntersectionPoint
 
 struct CellInfo
 {
-    int origCell;
-    int origDomain;
+    vtkIdType origCell;
+    vtkIdType origDomain;
     intVector currCell;
     std::vector<IntersectionPoint> isect;
 } ;
@@ -919,7 +919,7 @@ avtLineoutFilter::CreateRGridFromOrigCells(vtkDataSet *ds, double *pt1,
     }
 
     size_t npts = pts->GetNumberOfPoints();
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         ds->GetCellData()->GetArray("avtOriginalCellNumbers"));
 
     if (!origCells)
@@ -928,8 +928,8 @@ avtLineoutFilter::CreateRGridFromOrigCells(vtkDataSet *ds, double *pt1,
                   "nada.  Internal error.");
     }
     int currentCell;
-    int origCell;
-    int origDomain;
+    vtkIdType origCell;
+    vtkIdType origDomain;
     double center[3];
     std::vector<CellInfo> cellInfoList;
     bool dup = false;
@@ -938,8 +938,8 @@ avtLineoutFilter::CreateRGridFromOrigCells(vtkDataSet *ds, double *pt1,
         currentCell = cells->GetId(i);
         pts->GetPoint(i, center);
 
-        origCell = (int)origCells->GetComponent(currentCell, 1);
-        origDomain = (int)origCells->GetComponent(currentCell, 0);
+        origCell = (vtkIdType)origCells->GetComponent(currentCell, 1);
+        origDomain = (vtkIdType)origCells->GetComponent(currentCell, 0);
         dup = false;
         for (size_t j = 0; j < cellInfoList.size() && !dup; j++)
         {

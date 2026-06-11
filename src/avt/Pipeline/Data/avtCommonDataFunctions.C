@@ -22,6 +22,7 @@
 #include <vtkDoubleArray.h>
 #include <vtkFloatArray.h>
 #include <vtkGeometryFilter.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 #include <vtkMath.h>
 #include <vtkMatrix4x4.h>
@@ -418,14 +419,14 @@ CGetNumberOfOriginalZones(avtDataRepresentation &data, void *arg, bool &)
         EXCEPTION0(NoInputException);
     }
     vtkDataSet *ds = data.GetDataVTK();
-    vtkUnsignedIntArray *ocArray = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *ocArray = vtkIdTypeArray::SafeDownCast(
               ds->GetCellData()->GetArray("avtOriginalCellNumbers"));
     if (ocArray)
     {
         OrigElementCountArgs *args = (OrigElementCountArgs *) arg;
         int ncomp = ocArray->GetNumberOfComponents();
         int ntups = ocArray->GetNumberOfTuples();
-        unsigned int *oca = (unsigned int*) ocArray->GetPointer(0);
+        vtkIdType *oca = (vtkIdType*) ocArray->GetPointer(0);
         for (int i = 0; i < ntups; ++i)
         {
             if (ncomp ==2)
@@ -2492,7 +2493,7 @@ CLocateZone(avtDataRepresentation &data, void *arg, bool &success)
     }
     else
     {
-        vtkUnsignedIntArray *origZone = (vtkUnsignedIntArray *) ocn;
+        vtkIdTypeArray *origZone = (vtkIdTypeArray *) ocn;
 
         //
         // There are two components when we have saved out the domain number
@@ -2512,7 +2513,7 @@ CLocateZone(avtDataRepresentation &data, void *arg, bool &success)
             int index  = -1;
             if (args->index < nvals)
             {
-                unsigned int *p = origZone->GetPointer(0);
+                vtkIdType *p = origZone->GetPointer(0);
                 p += 2*args->index;
                 domain = p[0];
                 index  = p[1];
@@ -2527,7 +2528,7 @@ CLocateZone(avtDataRepresentation &data, void *arg, bool &success)
                 // No avoiding it -- look at every zone and try to find a
                 // match.
                 //
-                unsigned int *ptr = origZone->GetPointer(0);
+                vtkIdType *ptr = origZone->GetPointer(0);
                 for (int i = 0 ; i < nvals ; i++)
                 {
                     int domain = *(ptr++);
@@ -2550,7 +2551,7 @@ CLocateZone(avtDataRepresentation &data, void *arg, bool &success)
             int index  = -1;
             if (args->index < nvals)
             {
-                unsigned int *p = origZone->GetPointer(args->index);
+                vtkIdType *p = origZone->GetPointer(args->index);
                 index  = p[0];
             }
             if (index == args->index)
@@ -2559,7 +2560,7 @@ CLocateZone(avtDataRepresentation &data, void *arg, bool &success)
             }
             else
             {
-                unsigned int *ptr = origZone->GetPointer(0);
+                vtkIdType *ptr = origZone->GetPointer(0);
                 for (int i = 0 ; i < nvals ; i++)
                 {
                     int index  = *(ptr++);
@@ -2657,7 +2658,7 @@ CLocateNode(avtDataRepresentation &data, void *arg, bool &success)
     }
     else
     {
-        vtkIntArray *origNode = (vtkIntArray *) onn;
+        vtkIdTypeArray *origNode = (vtkIdTypeArray *) onn;
 
         //
         // There are two components when we have saved out the domain number
@@ -2677,7 +2678,7 @@ CLocateNode(avtDataRepresentation &data, void *arg, bool &success)
             int index  = -1;
             if (args->index < nvals)
             {
-                int *p = origNode->GetPointer(0);
+                vtkIdType *p = origNode->GetPointer(0);
                 p += 2*args->index;
                 index  = p[1];
             }
@@ -2691,7 +2692,7 @@ CLocateNode(avtDataRepresentation &data, void *arg, bool &success)
                 // No avoiding it -- look at every node and try to find a
                 // match.
                 //
-                int *ptr = origNode->GetPointer(0);
+                vtkIdType *ptr = origNode->GetPointer(0);
                 for (int i = 0 ; i < nvals ; i++)
                 {
                     int domain = *(ptr++);
@@ -2714,7 +2715,7 @@ CLocateNode(avtDataRepresentation &data, void *arg, bool &success)
             int index  = -1;
             if (args->index < nvals)
             {
-                int *p = origNode->GetPointer(args->index);
+                vtkIdType *p = origNode->GetPointer(args->index);
                 index  = p[0];
             }
             if (index == args->index)
@@ -2723,7 +2724,7 @@ CLocateNode(avtDataRepresentation &data, void *arg, bool &success)
             }
             else
             {
-                int *ptr = origNode->GetPointer(0);
+                vtkIdType *ptr = origNode->GetPointer(0);
                 for (int i = 0 ; i < nvals ; i++)
                 {
                     int index  = *(ptr++);
@@ -2945,7 +2946,7 @@ CGetNumberOfOriginalNodes(avtDataRepresentation &data, void *arg, bool &)
     }
 
     vtkDataSet *ds = data.GetDataVTK();
-    vtkIntArray *onArray = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *onArray = vtkIdTypeArray::SafeDownCast(
               ds->GetPointData()->GetArray("avtOriginalNodeNumbers"));
     if (onArray)
     {
@@ -3072,14 +3073,14 @@ CGetNumberOfRealOriginalZones(avtDataRepresentation &data, void *arg, bool &dumm
         return;
     }
 
-    vtkUnsignedIntArray *ocArray = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *ocArray = vtkIdTypeArray::SafeDownCast(
         ds->GetCellData()->GetArray("avtOriginalCellNumbers"));
     if (ocArray)
     {
         OrigElementCountArgs *args = (OrigElementCountArgs *) arg;
         int ncomp = ocArray->GetNumberOfComponents();
         int ntups = ocArray->GetNumberOfTuples();
-        unsigned int *oca = (unsigned int*) ocArray->GetPointer(0);
+        vtkIdType *oca = (vtkIdType*) ocArray->GetPointer(0);
         unsigned char *gptr = ghosts->GetPointer(0);
 
         for (int i = 0; i < ntups; i++)
@@ -3235,7 +3236,7 @@ CGetNumberOfRealOriginalNodes(avtDataRepresentation &data, void *arg, bool &dumm
         return;
     }
 
-    vtkIntArray *onArray = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *onArray = vtkIdTypeArray::SafeDownCast(
         ds->GetPointData()->GetArray("avtOriginalNodeNumbers"));
 
     if (onArray)

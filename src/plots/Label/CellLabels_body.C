@@ -36,7 +36,7 @@
     //
     // Look for the original cell number array.
     //
-    vtkUnsignedIntArray  *originalCells = 0;
+    vtkIdTypeArray  *originalCells = 0;
     vtkDataArray *data = input->GetCellData()->GetArray("LabelFilterOriginalCellNumbers");
     if(data == 0 && atts.GetVarType() == LabelAttributes::LABEL_VT_VECTOR_VAR)
     {
@@ -47,15 +47,15 @@
     {
         debug3 << "CellLabels_body could not find LabelFilterOriginalCellNumbers" << endl;
     }
-    else if(!data->IsA("vtkUnsignedIntArray"))
+    else if(!data->IsA("vtkIdTypeArray"))
     {
         debug3 << "CellLabels_body found LabelFilterOriginalCellNumbers but it "
-                  "was not a vtkUnsignedIntArray. It was a " << data->GetClassName() << endl;
+                  "was not a vtkIdTypeArray. It was a " << data->GetClassName() << endl;
     }
     else
     {
         debug3 << "CellLabels_body setting originalCells=data." << endl;
-        originalCells = (vtkUnsignedIntArray *)data;
+        originalCells = (vtkIdTypeArray *)data;
     }
 
     //
@@ -336,7 +336,7 @@ debug3 << "Labelling cells as 2D structured indices" << endl;
                 for(vtkIdType id = 0; id < nCells; id += skipIncrement)
                 {
                     BEGIN_LABEL
-                        unsigned int realCellId = originalCells->GetValue(id);
+                        vtkIdType realCellId = originalCells->GetValue(id);
                         unsigned int y = (realCellId / xdims) - ybase;
                         unsigned int x = (realCellId % xdims) - xbase;
                         CREATE_LABEL(labelString, this->MaxLabelSize, "%d,%d", x, y);
@@ -350,7 +350,7 @@ debug3 << "Labelling cells as 3D structured indices" << endl;
                 for(vtkIdType id = 0; id < nCells; id += skipIncrement)
                 {
                     BEGIN_LABEL
-                        unsigned int realCellId = originalCells->GetValue(id);
+                        vtkIdType realCellId = originalCells->GetValue(id);
                         unsigned int z = (realCellId / xydims) - zbase;
                         unsigned int offset = realCellId % xydims;
                         unsigned int y = (offset / xdims) - ybase;
@@ -366,8 +366,8 @@ debug3 << "Labelling as indices" << endl;
             for(vtkIdType id = 0; id < nCells; id += skipIncrement)
             {
                 BEGIN_LABEL
-                    unsigned int realCellId = originalCells->GetValue(id);
-                CREATE_LABEL(labelString, this->MaxLabelSize, "%lld", realCellId + this->CellOrigin);
+                    vtkIdType realCellId = originalCells->GetValue(id);
+                CREATE_LABEL(labelString, this->MaxLabelSize, "%lld", (long long)(realCellId + this->CellOrigin));
                 END_LABEL
             }
         }

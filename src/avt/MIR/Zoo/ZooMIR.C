@@ -698,7 +698,7 @@ ZooMIR::GetDataset(std::vector<int> mats, vtkDataSet *ds,
         {
             int  multiplier = origNodes->GetNumberOfComponents();
             int  offset     = (multiplier == 2) ? 1 : 0;
-            int *origNodeArray = (int*)origNodes->GetVoidPointer(0);
+            vtkIdType *origNodeArray = (vtkIdType*)origNodes->GetVoidPointer(0);
             for (int i=0; i<newNPoints; i++)
             {
                 origNodeArray[(newPtStartingIndex+i)*multiplier + offset] = -1;

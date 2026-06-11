@@ -14,6 +14,7 @@
 #include <vtkDataSet.h>
 #include <vtkCellArray.h>
 #include <vtkCellData.h>
+#include <vtkIdTypeArray.h>
 #include <vtkPolyData.h>
 #include <vtkPointData.h>
 #include <vtkPoints.h>
@@ -2316,7 +2317,7 @@ avtParallelCoordinatesFilter::CreateNamedSelectionThroughTraversal(
         {
             EXCEPTION0(ImproperUseException);
         }
-        unsigned int *ptr = (unsigned int *) ocn->GetVoidPointer(0);
+        vtkIdType *ptr = (vtkIdType *) ocn->GetVoidPointer(0);
         if (ptr == NULL)
         {
             EXCEPTION0(ImproperUseException);

@@ -14,6 +14,7 @@
 #include <vtkInformationVector.h>
 #include <vtkObjectFactory.h>
 #include <vtkPointData.h>
+#include <vtkIdTypeArray.h>
 #include <vtkUnsignedIntArray.h>
 
 #include <vtkVisItUtility.h>
@@ -150,16 +151,16 @@ int vtkLinesFromOriginalCells::RequestData(
   cell = vtkGenericCell::New();
 
   // Set up for OriginalCell usage, if requested
-  unsigned int* origCellNums = NULL;
+  vtkIdType* origCellNums = NULL;
   unsigned int* cellNums3D = NULL;
   vtkPolyData *polys = NULL;
   if(this->UseOriginalCells && input->GetDataObjectType() == VTK_POLY_DATA)
   {
     vtkDataArray* origCellsArr = inCD->GetArray("avtOriginalCellNumbers");
-    if ( (origCellsArr) && (origCellsArr->GetDataType() == VTK_UNSIGNED_INT)
+    if ( (origCellsArr) && (origCellsArr->GetDataType() == VTK_ID_TYPE)
       && (origCellsArr->GetNumberOfComponents() == 2))
     {
-      origCellNums = ((vtkUnsignedIntArray*)origCellsArr)->GetPointer(0);
+      origCellNums = ((vtkIdTypeArray*)origCellsArr)->GetPointer(0);
     }
 
     vtkDataArray* cellNums3DArr = inCD->GetArray("avt3DCellNumbers");

@@ -16,6 +16,7 @@
 #include <vtkDataSet.h>
 #include <vtkEdgeTable.h>
 #include <vtkIdList.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 #include <vtkMath.h>
 #include <vtkElementLabelArray.h>
@@ -23,7 +24,6 @@
 #include <vtkPoints.h>
 #include <vtkSmartPointer.h>
 #include <vtkUnsignedCharArray.h>
-#include <vtkUnsignedIntArray.h>
 #include <vtkVisItUtility.h>
 
 #include <avtExpressionEvaluatorFilter.h>
@@ -1537,17 +1537,17 @@ int
 avtPickQuery::GetCurrentNodeForOriginal(vtkDataSet *ds, const int origNode)
 {
     int currentNode = origNode;
-    vtkUnsignedIntArray *origNodes = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::SafeDownCast(
         ds->GetPointData()->GetArray("avtOriginalNodeNumbers"));
     if (origNodes)
     {
-        int nTuples = origNodes->GetNumberOfTuples();
+        vtkIdType nTuples = origNodes->GetNumberOfTuples();
         int nComp = origNodes->GetNumberOfComponents();
         int comp = nComp -1;
-        unsigned int *on = origNodes->GetPointer(0);
-        for (int i = 0; i < nTuples; i++)
+        vtkIdType *on = origNodes->GetPointer(0);
+        for (vtkIdType i = 0; i < nTuples; i++)
         {
-            if (on[i*nComp+comp] == (unsigned int)origNode)
+            if (on[i*nComp+comp] == (vtkIdType)origNode)
             {
                 currentNode = i;
                 break;
@@ -1584,17 +1584,17 @@ int
 avtPickQuery::GetCurrentZoneForOriginal(vtkDataSet *ds, const int origZone)
 {
     int currentZone = origZone;
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         ds->GetCellData()->GetArray("avtOriginalCellNumbers"));
     if (origCells)
     {
-        int nTuples = origCells->GetNumberOfTuples();
+        vtkIdType nTuples = origCells->GetNumberOfTuples();
         int nComp = origCells->GetNumberOfComponents();
         int comp = nComp -1;
-        unsigned int *oc = origCells->GetPointer(0);
-        for (int i = 0; i < nTuples; i++)
+        vtkIdType *oc = origCells->GetPointer(0);
+        for (vtkIdType i = 0; i < nTuples; i++)
         {
-            if (oc[i*nComp+comp] == (unsigned int)origZone)
+            if (oc[i*nComp+comp] == (vtkIdType)origZone)
             {
                 currentZone = i;
                 break;
@@ -1638,24 +1638,24 @@ avtPickQuery::GetCurrentZoneForOriginal(vtkDataSet *ds,
                                         const intVector &origZones)
 {
     intVector currentZones = origZones;
-    vtkUnsignedIntArray *origCells = vtkUnsignedIntArray::SafeDownCast(
+    vtkIdTypeArray *origCells = vtkIdTypeArray::SafeDownCast(
         ds->GetCellData()->GetArray("avtOriginalCellNumbers"));
     if (origCells)
     {
-        int nTuples = origCells->GetNumberOfTuples();
+        vtkIdType nTuples = origCells->GetNumberOfTuples();
         int nComp = origCells->GetNumberOfComponents();
         int comp = nComp -1;
 
-        unsigned int *oc = origCells->GetPointer(0);
+        vtkIdType *oc = origCells->GetPointer(0);
         int nFound = 0;
         bool *zoneFound = new bool[origZones.size()];
         for (size_t i = 0; i < origZones.size(); i++)
             zoneFound[i] = false;
-        for (int i = 0; i < nTuples && nFound < (int)origZones.size(); i++)
+        for (vtkIdType i = 0; i < nTuples && nFound < (int)origZones.size(); i++)
         {
             for (size_t j = 0; j < currentZones.size(); j++)
             {
-                if (!zoneFound[j] && oc[i*nComp+comp] == (unsigned int)origZones[j])
+                if (!zoneFound[j] && oc[i*nComp+comp] == (vtkIdType)origZones[j])
                 {
                     currentZones[j] = i;
                     zoneFound[j]= true;
@@ -1912,7 +1912,7 @@ avtPickQuery::ExtractZonePickHighlights(const int &zoneId,
    // Check to see if the cells were decomposed in some way
     vtkDataArray* origCellsArr = ds->GetCellData()->
         GetArray("avtOriginalCellNumbers");
-    if ( (!origCellsArr) || (origCellsArr->GetDataType() != VTK_UNSIGNED_INT)
+    if ( (!origCellsArr) || (origCellsArr->GetDataType() != VTK_ID_TYPE)
       || (origCellsArr->GetNumberOfComponents() != 2 ))
     {
         // this is a normal cell or could not find the proper
@@ -1955,11 +1955,11 @@ avtPickQuery::ExtractZonePickHighlights(const int &zoneId,
     {
         // Find the cells that make up the original cell
         const int numCells = ds->GetNumberOfCells();
-        unsigned int* origCellNums =
-            ((vtkUnsignedIntArray*)origCellsArr)->GetPointer(0);
+        vtkIdType* origCellNums =
+            ((vtkIdTypeArray*)origCellsArr)->GetPointer(0);
         std::vector<int> relatedCells;
-        const unsigned int origCell = zoneId;
-        const unsigned int origDom = dom;
+        const vtkIdType origCell = zoneId;
+        const vtkIdType origDom = dom;
         for(int i = 0; i < numCells; ++i)
         {
             if(origCell == origCellNums[i*2+1] &&

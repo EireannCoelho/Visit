@@ -23,6 +23,7 @@
 #include <vtkEnumThreshold.h>
 #include <vtkFloatArray.h>
 #include <vtkIdList.h>
+#include <vtkIdTypeArray.h>
 #include <vtkInformation.h>
 #include <vtkIntArray.h>
 #include <vtkMath.h>
@@ -4802,15 +4803,15 @@ avtGenericDatabase::AddOriginalCellsArray(vtkDataSet *ds, const int domain)
         return;
     }
     int timerHandle = visitTimer->StartTimer();
-    vtkUnsignedIntArray *origZones = vtkUnsignedIntArray::New();
+    vtkIdTypeArray *origZones = vtkIdTypeArray::New();
     origZones->SetName("avtOriginalCellNumbers");
     bool encodeDomains = (domain >= 0 ? true : false);
     int nComps = (encodeDomains ? 2 : 1);
     origZones->SetNumberOfComponents(nComps);
-    int ncells = ds->GetNumberOfCells();
+    vtkIdType ncells = ds->GetNumberOfCells();
     origZones->SetNumberOfTuples(ncells);
-    unsigned int *ptr = origZones->GetPointer(0);
-    for (int i = 0; i < ncells; i++)
+    vtkIdType *ptr = origZones->GetPointer(0);
+    for (vtkIdType i = 0; i < ncells; i++)
     {
         if (encodeDomains)
         {
@@ -4840,6 +4841,11 @@ avtGenericDatabase::AddOriginalCellsArray(vtkDataSet *ds, const int domain)
 //  Changed orgiNodes array to vtkIntArray from vtkUnsignedIntArray, to
 //  accommodate -1 (used by MIR when creating nodes).
 //
+//  Changed origNodes array to vtkIdTypeArray (signed 64-bit) so that it is
+//  consistent with avtOriginalCellNumbers and can represent meshes with more
+//  than ~2 billion nodes.  vtkIdType is signed, so the -1 sentinel (used by
+//  MIR when creating nodes) is still supported.
+//
 // ****************************************************************************
 
 void
@@ -4852,15 +4858,15 @@ avtGenericDatabase::AddOriginalNodesArray(vtkDataSet *ds, const int domain)
     }
 
     int timerHandle = visitTimer->StartTimer();
-    vtkIntArray *origNodes = vtkIntArray::New();
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::New();
     origNodes->SetName("avtOriginalNodeNumbers");
     bool encodeDomains = (domain >= 0 ? true : false);
     int nComps = (encodeDomains ? 2 : 1);
     origNodes->SetNumberOfComponents(nComps);
-    int nnodes = ds->GetNumberOfPoints();
+    vtkIdType nnodes = ds->GetNumberOfPoints();
     origNodes->SetNumberOfTuples(nnodes);
-    int *ptr = origNodes->GetPointer(0);
-    for (int i = 0; i < nnodes; i++)
+    vtkIdType *ptr = origNodes->GetPointer(0);
+    for (vtkIdType i = 0; i < nnodes; i++)
     {
         if (encodeDomains)
         {

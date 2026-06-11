@@ -18,6 +18,7 @@
 #include <vtkDoubleArray.h>
 #include <vtkDataArray.h>
 #include <vtkFloatArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 #include <vtkLongArray.h>
 #include <vtkLongLongArray.h>
@@ -2864,39 +2865,44 @@ avtExodusFileFormat::GetMesh(int ts, const char *mesh)
             ENDTRY
             if (gzoneIds)
             {
-                vtkDataArray *domNums = NULL;
-                int sz = 0;
+                // The avtOriginalCellNumbers array is unified onto vtkIdTypeArray
+                // (signed 64-bit vtkIdType). The gathered zone ids ("elem_num_map")
+                // may come back as VTK_INT or VTK_LONG_LONG, so read them in their
+                // native type and promote to vtkIdType to avoid precision loss.
+                vtkIdType nt = gzoneIds->GetNumberOfTuples();
+
+                vtkIdTypeArray *gzoneIdsAsIdType = vtkIdTypeArray::New();
+                gzoneIdsAsIdType->SetNumberOfComponents(1);
+                gzoneIdsAsIdType->SetNumberOfTuples(nt);
                 if (gzoneIds->GetDataType() == VTK_INT)
                 {
-                    domNums = vtkIntArray::New();
-                    sz = sizeof(int);
+                    const int *src = (const int *) gzoneIds->GetVoidPointer(0);
+                    for (vtkIdType t = 0; t < nt; t++)
+                        gzoneIdsAsIdType->SetValue(t, (vtkIdType) src[t]);
                 }
                 else if (gzoneIds->GetDataType() == VTK_LONG_LONG)
                 {
-                    domNums = vtkLongLongArray::New();
-                    sz = sizeof(long long);
+                    const long long *src = (const long long *) gzoneIds->GetVoidPointer(0);
+                    for (vtkIdType t = 0; t < nt; t++)
+                        gzoneIdsAsIdType->SetValue(t, (vtkIdType) src[t]);
                 }
-                if(domNums != NULL)
-                {
-                    domNums->SetNumberOfComponents(1);
-                    domNums->SetNumberOfTuples(gzoneIds->GetNumberOfTuples());
-                    memset(domNums->GetVoidPointer(0), 0, sz*gzoneIds->GetNumberOfTuples());
 
-                    vtkDataArray *oca = NULL;
-                    if (gzoneIds->GetDataType() == VTK_INT)
-                        oca = ComposeUpTo3ArraysTemplate<vtkIntArray,int>(2, (vtkIntArray*)gzoneIds,
-                              (vtkIntArray*)domNums, (vtkIntArray*)0);
-                    else if (gzoneIds->GetDataType() == VTK_LONG_LONG)
-                        oca = ComposeUpTo3ArraysTemplate<vtkLongLongArray,long long>(2, (vtkLongLongArray*)gzoneIds,
-                              (vtkLongLongArray*)domNums, (vtkLongLongArray*)0);
-                
-                    domNums->Delete();
-                    if(oca != NULL)
-                    {
-                        oca->SetName("avtOriginalCellNumbers");
-                        ugrid->GetCellData()->AddArray(oca);
-                        oca->Delete();
-                    }
+                // Second component is the domain number, which is always 0 here.
+                vtkIdTypeArray *domNums = vtkIdTypeArray::New();
+                domNums->SetNumberOfComponents(1);
+                domNums->SetNumberOfTuples(nt);
+                memset(domNums->GetVoidPointer(0), 0, sizeof(vtkIdType)*nt);
+
+                vtkDataArray *oca = ComposeUpTo3ArraysTemplate<vtkIdTypeArray,vtkIdType>(
+                      2, gzoneIdsAsIdType, domNums, (vtkIdTypeArray*)0);
+
+                gzoneIdsAsIdType->Delete();
+                domNums->Delete();
+                if(oca != NULL)
+                {
+                    oca->SetName("avtOriginalCellNumbers");
+                    ugrid->GetCellData()->AddArray(oca);
+                    oca->Delete();
                 }
                 gzoneIds->Delete();
             }

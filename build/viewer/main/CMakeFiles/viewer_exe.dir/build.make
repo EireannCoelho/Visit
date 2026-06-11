@@ -162,6 +162,8 @@ exe/viewer: lib/libvisit_vtk_offscreen.so
 exe/viewer: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 exe/viewer: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 exe/viewer: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+exe/viewer: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+exe/viewer: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 exe/viewer: viewer/main/CMakeFiles/viewer_exe.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Linking CXX executable ../../exe/viewer"
 	cd /home/users/ecoelho/visit3.4.0/build/viewer/main && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/viewer_exe.dir/link.txt --verbose=$(VERBOSE)

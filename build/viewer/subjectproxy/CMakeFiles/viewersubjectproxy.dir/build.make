@@ -191,6 +191,8 @@ lib/libviewersubjectproxy.so: lib/libvisit_vtk_offscreen.so
 lib/libviewersubjectproxy.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 lib/libviewersubjectproxy.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 lib/libviewersubjectproxy.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+lib/libviewersubjectproxy.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+lib/libviewersubjectproxy.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 lib/libviewersubjectproxy.so: lib/libviewerrpc.so
 lib/libviewersubjectproxy.so: lib/libavtdbatts.so
 lib/libviewersubjectproxy.so: lib/libvisitcommon.so

@@ -221,6 +221,8 @@ plugins/operators/libVTriangulateRegularPointsOperator.so: lib/libvisit_vtk_offs
 plugins/operators/libVTriangulateRegularPointsOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 plugins/operators/libVTriangulateRegularPointsOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 plugins/operators/libVTriangulateRegularPointsOperator.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+plugins/operators/libVTriangulateRegularPointsOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+plugins/operators/libVTriangulateRegularPointsOperator.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 plugins/operators/libVTriangulateRegularPointsOperator.so: operators/TriangulateRegularPoints/CMakeFiles/VTriangulateRegularPointsOperator.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX shared library ../../plugins/operators/libVTriangulateRegularPointsOperator.so"
 	cd /home/users/ecoelho/visit3.4.0/build/operators/TriangulateRegularPoints && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/VTriangulateRegularPointsOperator.dir/link.txt --verbose=$(VERBOSE)

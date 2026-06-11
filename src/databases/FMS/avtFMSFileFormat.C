@@ -28,7 +28,7 @@
 
 #include <vtkFloatArray.h>
 #include <vtkUnstructuredGrid.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkCell.h>
 #include <vtkCellData.h>
 #include <vtkLine.h>
@@ -1251,9 +1251,9 @@ avtFMSFileFormat::GetRefinedMesh(const std::string &mesh_name, int domain, int l
 
 #ifdef CREATE_ORIGINAL_CELL_NUMBERS
     // Make some original cell ids so we can try to eliminate the mesh lines.
-    std::vector<unsigned int> originalCells;
+    std::vector<vtkIdType> originalCells;
     originalCells.reserve(neles * 2);
-    unsigned int udomain = static_cast<unsigned int>(domain);
+    vtkIdType udomain = static_cast<vtkIdType>(domain);
     bool doOriginalCells = true;
 #endif
 
@@ -1291,7 +1291,7 @@ avtFMSFileFormat::GetRefinedMesh(const std::string &mesh_name, int domain, int l
 
 #ifdef CREATE_ORIGINAL_CELL_NUMBERS
             originalCells.push_back(udomain);
-            originalCells.push_back(static_cast<unsigned int>(i));
+            originalCells.push_back(static_cast<vtkIdType>(i));
 #endif
         }
 
@@ -1301,12 +1301,12 @@ avtFMSFileFormat::GetRefinedMesh(const std::string &mesh_name, int domain, int l
 #ifdef CREATE_ORIGINAL_CELL_NUMBERS
     if(doOriginalCells)
     {
-        vtkUnsignedIntArray *ocn = vtkUnsignedIntArray::New();
+        vtkIdTypeArray *ocn = vtkIdTypeArray::New();
         ocn->SetName("avtOriginalCellNumbers");
         ocn->SetNumberOfComponents(2);
         ocn->SetNumberOfTuples(originalCells.size()/2);
         memcpy(ocn->GetVoidPointer(0), &originalCells[0],
-               sizeof(unsigned int) * originalCells.size());
+               sizeof(vtkIdType) * originalCells.size());
         res_ds->GetCellData()->AddArray(ocn);
         ocn->Delete();
     }

@@ -13,7 +13,6 @@
 #include <vtkCellType.h>
 #include <vtkIdList.h>
 #include <vtkIdTypeArray.h>
-#include <vtkIntArray.h>
 #include <vtkPointData.h>
 #include <vtkUnstructuredGrid.h>
 #include <vtkUnsignedCharArray.h>
@@ -750,8 +749,8 @@ ConstructDataSetHelper(vtkPointData *inPD, vtkCellData *inCD, vtkUnstructuredGri
     vtkPointData *outPD = output->GetPointData();
     vtkCellData  *outCD = output->GetCellData();
 
-    vtkIntArray *newOrigNodes = NULL;
-    vtkIntArray *origNodes = vtkIntArray::SafeDownCast(
+    vtkIdTypeArray *newOrigNodes = NULL;
+    vtkIdTypeArray *origNodes = vtkIdTypeArray::SafeDownCast(
               inPD->GetArray("avtOriginalNodeNumbers"));
     //
     // If the isovolume only affects a small part of the dataset, we can save
@@ -795,7 +794,7 @@ ConstructDataSetHelper(vtkPointData *inPD, vtkCellData *inCD, vtkUnstructuredGri
     outPD->CopyAllocate(inPD, nOutPts);
     if (origNodes != NULL)
     {
-        newOrigNodes = vtkIntArray::New();
+        newOrigNodes = vtkIdTypeArray::New();
         newOrigNodes->SetNumberOfComponents(origNodes->GetNumberOfComponents());
         newOrigNodes->SetNumberOfTuples(nOutPts);
         newOrigNodes->SetName(origNodes->GetName());

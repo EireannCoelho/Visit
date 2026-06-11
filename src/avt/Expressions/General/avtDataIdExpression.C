@@ -10,7 +10,7 @@
 
 #include <vtkCellData.h>
 #include <vtkDataSet.h>
-#include <vtkIntArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkPointData.h>
 #include <vtkRectilinearGrid.h>
 #include <vtkStructuredGrid.h>
@@ -118,7 +118,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
     else
         nvals = in_ds->GetNumberOfPoints();
 
-    vtkIntArray *rv = vtkIntArray::New();
+    vtkIdTypeArray *rv = vtkIdTypeArray::New();
     rv->SetNumberOfTuples(nvals);
 
     vtkDataArray *arr = NULL;
@@ -134,7 +134,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
     if (arr == NULL)
     {
         for (vtkIdType i = 0 ; i < nvals ; i++)
-            rv->SetValue(i, (int)i);
+            rv->SetValue(i, (vtkIdType)i);
         char standard_msg[1024] = "VisIt was not able to create the requested"
                 " ids.  Please see a VisIt developer.";
         char globalmsg[1024] = "VisIt was not able to create global ids, most "
@@ -155,7 +155,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
         {
             rv->SetNumberOfTuples(nvals);
             for (vtkIdType i = 0 ; i < nvals ; i++)
-                rv->SetValue(i, (int)i);
+                rv->SetValue(i, (vtkIdType)i);
             avtCallback::IssueWarning("Construction of global IJK indices is "
                                       "not yet supported.");
             return rv;
@@ -186,7 +186,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
             else
                 origin = GetInput()->GetInfo().GetAttributes().GetNodeOrigin();
 
-            int ijk[3];
+            vtkIdType ijk[3];
             vtkIdType id, nxy = dims[0] * dims[1];
             for (vtkIdType i = 0 ; i < nvals ; i++)
             {
@@ -224,7 +224,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
             else
                 origin = GetInput()->GetInfo().GetAttributes().GetNodeOrigin();
 
-            int ijk[3];
+            vtkIdType ijk[3];
             vtkIdType id = 0;
             for(int k = 0; k < dims[2]; ++k)
             {
@@ -245,15 +245,15 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
             // If the dataset was once structured, we're not currently going to 
             // figure out the previous IJK indices. That could come later.
 
-            int ijk[3] = {0,0,0};
+            vtkIdType ijk[3] = {0,0,0};
             for (vtkIdType i = 0 ; i < nvals ; i++)
             {
                 if (arr->GetNumberOfComponents() == 2)
                     // When there are two components, they are typically packed as 
                     // <dom, id>.  We will want the second one.
-                    ijk[0] = (int)arr->GetComponent(i, 1);
+                    ijk[0] = (vtkIdType)arr->GetComponent(i, 1);
                 else
-                    ijk[0] = (int)arr->GetComponent(i, 0);
+                    ijk[0] = (vtkIdType)arr->GetComponent(i, 0);
                 rv->SetTypedTuple(i, ijk);
             }
         }
@@ -267,7 +267,7 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
             // Data is <dom, id>
             for(vtkIdType i = 0; i < nvals; i++)
             {
-                rv->SetValue(i, (int)arr->GetComponent(i, 0));
+                rv->SetValue(i, (vtkIdType)arr->GetComponent(i, 0));
             }
         }
         else
@@ -291,9 +291,9 @@ avtDataIdExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
             if (arr->GetNumberOfComponents() == 2)
                 // When there are two components, they are typically packed as 
                 // <dom, id>.  We will want the second one.
-                rv->SetValue(i, (int)arr->GetComponent(i, 1));
+                rv->SetValue(i, (vtkIdType)arr->GetComponent(i, 1));
             else
-                rv->SetValue(i, (int)arr->GetComponent(i, 0));
+                rv->SetValue(i, (vtkIdType)arr->GetComponent(i, 0));
         }
     }
 

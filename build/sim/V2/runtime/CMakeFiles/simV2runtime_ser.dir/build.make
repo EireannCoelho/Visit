@@ -592,6 +592,8 @@ lib/libsimV2runtime_ser.so: lib/libvisit_vtk_offscreen.so
 lib/libsimV2runtime_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 lib/libsimV2runtime_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 lib/libsimV2runtime_ser.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+lib/libsimV2runtime_ser.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+lib/libsimV2runtime_ser.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 lib/libsimV2runtime_ser.so: lib/libviewerrpc.so
 lib/libsimV2runtime_ser.so: lib/libavtfilters_ser.so
 lib/libsimV2runtime_ser.so: lib/libavtview.so

@@ -221,6 +221,8 @@ plugins/operators/libVAMRStitchCellOperator.so: lib/libvisit_vtk_offscreen.so
 plugins/operators/libVAMRStitchCellOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libOSMesa.so.8
 plugins/operators/libVAMRStitchCellOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
 plugins/operators/libVAMRStitchCellOperator.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
+plugins/operators/libVAMRStitchCellOperator.so: /home/users/hank/third_party/osmesa/17.3.9/linux-x86_64_gcc-11.4/lib/libglapi.so.0
+plugins/operators/libVAMRStitchCellOperator.so: /home/users/hank/third_party/llvm/6.0.1/linux-x86_64_gcc-11.4/lib/libLLVM-6.0.so
 plugins/operators/libVAMRStitchCellOperator.so: operators/AMRStitchCell/CMakeFiles/VAMRStitchCellOperator.dir/link.txt
 	@$(CMAKE_COMMAND) -E cmake_echo_color --switch=$(COLOR) --green --bold --progress-dir=/home/users/ecoelho/visit3.4.0/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX shared library ../../plugins/operators/libVAMRStitchCellOperator.so"
 	cd /home/users/ecoelho/visit3.4.0/build/operators/AMRStitchCell && $(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/VAMRStitchCellOperator.dir/link.txt --verbose=$(VERBOSE)

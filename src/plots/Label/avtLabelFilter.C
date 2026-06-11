@@ -15,6 +15,7 @@
 #include <vtkDataSet.h>
 #include <vtkDoubleArray.h>
 #include <vtkFloatArray.h>
+#include <vtkIdTypeArray.h>
 #include <vtkIntArray.h>
 #include <vtkPointData.h>
 #include <vtkUnsignedCharArray.h>
@@ -208,18 +209,18 @@ avtLabelFilter::ExecuteData(avtDataRepresentation *inDR)
         outDS->GetCellData()->GetArray("avtOriginalCellNumbers");
     if(needCellArray &&
        originalCellNumbers != 0 &&
-       originalCellNumbers->IsA("vtkUnsignedIntArray"))
+       originalCellNumbers->IsA("vtkIdTypeArray"))
     {
         if(originalCellNumbers->GetNumberOfComponents() == 2)
         {
             debug3 << "Creating LabelOriginalCellNumbers from avtOriginalCellNumbers"
                    << endl;
             int n = originalCellNumbers->GetNumberOfTuples();
-            vtkUnsignedIntArray *newCellNos = vtkUnsignedIntArray::New();
+            vtkIdTypeArray *newCellNos = vtkIdTypeArray::New();
             newCellNos->SetName("LabelFilterOriginalCellNumbers");
             newCellNos->SetNumberOfTuples(n);
-            unsigned int *dest = (unsigned int*)newCellNos->GetVoidPointer(0);
-            unsigned int *src = (unsigned int*)originalCellNumbers->GetVoidPointer(0);
+            vtkIdType *dest = (vtkIdType*)newCellNos->GetVoidPointer(0);
+            vtkIdType *src = (vtkIdType*)originalCellNumbers->GetVoidPointer(0);
             ++src;
             for(int i = 0; i < n; ++i, src+=2)
                 *dest++ = *src;
@@ -246,7 +247,7 @@ avtLabelFilter::ExecuteData(avtDataRepresentation *inDR)
         outDS->GetPointData()->GetArray("avtOriginalNodeNumbers");
     if(needNodeArray &&
        originalNodeNumbers != 0 &&
-       originalNodeNumbers->IsA("vtkIntArray"))
+       originalNodeNumbers->IsA("vtkIdTypeArray"))
     {
         if(originalNodeNumbers->GetNumberOfComponents() == 2)
         {
@@ -254,11 +255,11 @@ avtLabelFilter::ExecuteData(avtDataRepresentation *inDR)
                    << endl;
             // Throw out the domain numbers.
             int n = originalNodeNumbers->GetNumberOfTuples();
-            vtkIntArray *newNodeNos = vtkIntArray::New();
+            vtkIdTypeArray *newNodeNos = vtkIdTypeArray::New();
             newNodeNos->SetName("LabelFilterOriginalNodeNumbers");
             newNodeNos->SetNumberOfTuples(n);
-            int *dest = (int*)newNodeNos->GetVoidPointer(0);
-            int *src = (int*)originalNodeNumbers->GetVoidPointer(0);
+            vtkIdType *dest = (vtkIdType*)newNodeNos->GetVoidPointer(0);
+            vtkIdType *src = (vtkIdType*)originalNodeNumbers->GetVoidPointer(0);
             ++src;
             for(int i = 0; i < n; ++i, src+=2)
                 *dest++ = *src;
@@ -307,7 +308,7 @@ debug3 << "LabelFilter: adding LabelFilterNodeLogicalIndices array" << endl;
             zbase -= nodeOrigin;
 
 
-            vtkIntArray *originalNodes = vtkIntArray::SafeDownCast(
+            vtkIdTypeArray *originalNodes = vtkIdTypeArray::SafeDownCast(
                 outDS->GetPointData()->GetArray("LabelFilterOriginalNodeNumbers"));
 
             int npts = outDS->GetNumberOfPoints();
@@ -330,7 +331,7 @@ debug3 << "LabelFilter: adding LabelFilterNodeLogicalIndices array" << endl;
                 // 2D
                 for(vtkIdType id = 0; id < npts; ++id)
                 {
-                    int realNodeId = originalNodes->GetValue(id);
+                    vtkIdType realNodeId = originalNodes->GetValue(id);
                     if(realNodeId == -1)
                     {
                         logI[2*id+0] = -1;
@@ -351,7 +352,7 @@ debug3 << "LabelFilter: adding LabelFilterNodeLogicalIndices array" << endl;
                 int xydims = xdims * ydims;
                 for(vtkIdType id = 0; id < npts; ++id)
                 {
-                    int realNodeId = originalNodes->GetValue(id);
+                    vtkIdType realNodeId = originalNodes->GetValue(id);
                     if(realNodeId == -1)
                     {
                         logI[3*id+0] = -1;
@@ -455,7 +456,7 @@ debug3 << "LabelFilter: adding LabelFilterNodeLogicalIndices array" << endl;
            visitTimer->StartTimer();
 debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
             vtkIdType nCells = inDS->GetNumberOfCells();
-            vtkUnsignedIntArray *originalCells = vtkUnsignedIntArray::SafeDownCast(
+            vtkIdTypeArray *originalCells = vtkIdTypeArray::SafeDownCast(
                 outDS->GetCellData()->GetArray("LabelFilterOriginalCellNumbers"));
             const unsigned int *iptr = (const unsigned int *)sDims->GetVoidPointer(0);
             unsigned int xdims = iptr[0]-1;
@@ -488,7 +489,7 @@ debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
             {
                 for(vtkIdType id = 0; id < nCells; ++id)
                 {
-                    unsigned int realCellId = originalCells->GetValue(id);
+                    vtkIdType realCellId = originalCells->GetValue(id);
                     unsigned int y = (realCellId / xdims) - ybase;
                     unsigned int x = (realCellId % xdims) - xbase;
                     li[2*id+0] = x;
@@ -500,7 +501,7 @@ debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
                 unsigned int xydims = xdims * ydims;
                 for(vtkIdType id = 0; id < nCells; ++id)
                 {
-                    unsigned int realCellId = originalCells->GetValue(id);
+                    vtkIdType realCellId = originalCells->GetValue(id);
                     unsigned int z = (realCellId / xydims) - zbase;
                     unsigned int offset = realCellId % xydims;
                     unsigned int y = (offset / xdims) - ybase;
@@ -543,7 +544,7 @@ debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
       )
     {
         vtkDataArray *d = outDS->GetCellData()->GetArray("LabelFilterOriginalCellNumbers");
-        unsigned int *cellNumbers = (d != 0) ? (unsigned int *)d->GetVoidPointer(0) : 0;
+        vtkIdType *cellNumbers = (d != 0) ? (vtkIdType *)d->GetVoidPointer(0) : 0;
         d = outDS->GetCellData()->GetArray("LabelFilterCellCenters");
         vtkDoubleArray *cellCenters = (vtkDoubleArray *)d;
         if(cellNumbers != 0 && cellCenters != 0)
@@ -599,7 +600,7 @@ debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
                 matCellIds[subsetList[c1]].push_back(c1);
 
                 int nDupIds = 0;
-                unsigned int originalNumber = cellNumbers[c1];
+                vtkIdType originalNumber = cellNumbers[c1];
                 for(vtkIdType c2 = 0; c2 < n; ++c2)
                 {
                     if(originalNumber == cellNumbers[c2])
@@ -659,7 +660,7 @@ debug3 << "LabelFilter: adding LabelFilterCellLogicalIndices array" << endl;
             int n = outDS->GetNumberOfCells();
             for(int i = 0; i < n; )
             {
-                unsigned int cellId = cellNumbers[i];
+                vtkIdType cellId = cellNumbers[i];
 
                 //
                 // If our cell contains mixed variables, we need to 

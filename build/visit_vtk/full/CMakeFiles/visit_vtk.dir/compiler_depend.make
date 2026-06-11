@@ -3337,6 +3337,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkLinesFromOriginalCells.C.o: /home/use
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPointData.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnsignedIntArray.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/vtkVisItUtility.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/visit_vtk_light_exports.h \
@@ -4621,8 +4622,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkOnionPeelFilter.C.o: /home/users/ecoe
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdList.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformation.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIntArray.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDataArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkAOSDataArrayTemplate.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkGenericDataArray.h \
@@ -4647,6 +4647,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkOnionPeelFilter.C.o: /home/users/ecoe
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkBuffer.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDebugLeaksManager.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/full/vtkOnionPeelFilter.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/full/visit_vtk_exports.h \
@@ -4663,7 +4664,6 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkOnionPeelFilter.C.o: /home/users/ecoe
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPoints.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnstructuredGrid.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnstructuredGridBase.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnsignedIntArray.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/vtkVisItUtility.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/visit_vtk_light_exports.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkType.h
@@ -4947,8 +4947,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkPolyDataOnionPeelFilter.C.o: /home/us
   /usr/include/x86_64-linux-gnu/bits/uio_lim.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdList.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformation.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIntArray.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDataArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkAOSDataArrayTemplate.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkGenericDataArray.h \
@@ -4973,6 +4972,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkPolyDataOnionPeelFilter.C.o: /home/us
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkBuffer.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDebugLeaksManager.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/full/vtkPolyDataOnionPeelFilter.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/full/visit_vtk_exports.h \
@@ -4997,7 +4997,6 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkPolyDataOnionPeelFilter.C.o: /home/us
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkStructuredData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkStructuredGrid.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPolyData.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnsignedIntArray.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/vtkVisItUtility.h \
   /home/users/ecoelho/visit3.4.0/src/visit_vtk/lightweight/visit_vtk_light_exports.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkType.h
@@ -6294,6 +6293,7 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkReduceFilter.C.o: /home/users/ecoelho
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDataSet.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDoubleArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkFloatArray.h \
+  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformation.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkInformationVector.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkObjectFactory.h \
@@ -7624,7 +7624,6 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkSurfaceFromVolume.C.o: /home/users/ec
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkDataSetAttributes.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkFieldData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIntArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPointData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPolyData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPointSet.h \
@@ -16128,7 +16127,6 @@ visit_vtk/full/CMakeFiles/visit_vtk.dir/vtkVolumeFromVolume.C.o: /home/users/eco
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkFieldData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdList.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIdTypeArray.h \
-  /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkIntArray.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkPointData.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnstructuredGrid.h \
   /home/users/hank/third_party/vtk/8.1.0/linux-x86_64_gcc-11.4/include/vtk-8.1/vtkUnstructuredGridBase.h \

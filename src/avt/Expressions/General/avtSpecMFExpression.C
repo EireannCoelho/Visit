@@ -13,7 +13,7 @@
 #include <vtkCellData.h>
 #include <vtkDataSet.h>
 #include <vtkDoubleArray.h>
-#include <vtkUnsignedIntArray.h>
+#include <vtkIdTypeArray.h>
 
 #include <ExprToken.h>
 #include <avtExprNode.h>
@@ -446,14 +446,14 @@ avtSpecMFExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
         rv = vtkDoubleArray::New();
         rv->SetNumberOfTuples(ncells);
 
-        vtkUnsignedIntArray *ids = (vtkUnsignedIntArray *)
+        vtkIdTypeArray *ids = (vtkIdTypeArray *)
                       in_ds->GetCellData()->GetArray("avtOriginalCellNumbers");
         if (ids == NULL)
         {
             EXCEPTION0(ImproperUseException);
         }
         vtkIdType  ncomps = ids->GetNumberOfComponents();
-        unsigned int *ptr = ids->GetPointer(0);
+        vtkIdType *ptr = ids->GetPointer(0);
         for (vtkIdType i = 0 ; i < ncells ; i++)
         {
              //
@@ -461,7 +461,7 @@ avtSpecMFExpression::DeriveVariable(vtkDataSet *in_ds, int currentDomainsIndex)
              // components -- always with zones, sometimes with domains.
              // The zones are always the last --> ncomps-1 st component.
              //
-             unsigned int id = ptr[ncomps*i + (ncomps-1)];
+             vtkIdType id = ptr[ncomps*i + (ncomps-1)];
              rv->SetTuple1(i, mf_for_orig_cells->GetTuple1(id));
         }
 
