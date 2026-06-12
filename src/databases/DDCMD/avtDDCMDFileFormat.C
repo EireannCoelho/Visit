@@ -8,6 +8,7 @@
 
 #include <avtDDCMDFileFormat.h>
 
+#include <StringHelpers.h>
 #include <sys/types.h>
 #include <sys/stat.h>
 
@@ -273,7 +274,7 @@ DDCMDHeader::ParseHeader(char *header)
     {
         for (unsigned int i = 0; i < nFields; i++)
         {
-            fieldSizes[i] = atoi(&fieldTypes[i][1]);
+            fieldSizes[i] = StringHelpers::vstrtonum<int>(&fieldTypes[i][1]);
         }
     }
     else

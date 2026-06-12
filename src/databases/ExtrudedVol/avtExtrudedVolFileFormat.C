@@ -8,6 +8,7 @@
 
 #include <avtExtrudedVolFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <visitstream.h>
 
@@ -53,7 +54,7 @@ avtExtrudedVolFileFormat::avtExtrudedVolFileFormat(const char *filename, const D
 
     ifile >> tmp; // "NUMCHUNKS: ";
     ifile >> tmp;
-    numChunks = atoi(tmp.c_str());
+    numChunks = StringHelpers::vstrtonum<int>(tmp.c_str());
     if (numChunks <= 0)
     {
         EXCEPTION1(VisItException, "This does not appear to be a valid "
@@ -62,7 +63,7 @@ avtExtrudedVolFileFormat::avtExtrudedVolFileFormat(const char *filename, const D
 
     ifile >> tmp; // "NTIMES: ";
     ifile >> tmp;
-    nTimesteps = atoi(tmp.c_str());
+    nTimesteps = StringHelpers::vstrtonum<int>(tmp.c_str());
     if (nTimesteps <= 0)
     {
         EXCEPTION1(VisItException, "This does not appear to be a valid "
@@ -71,7 +72,7 @@ avtExtrudedVolFileFormat::avtExtrudedVolFileFormat(const char *filename, const D
 
     ifile >> tmp; // "VARIABLES: ";
     ifile >> tmp;
-    int nVars = atoi(tmp.c_str());
+    int nVars = StringHelpers::vstrtonum<int>(tmp.c_str());
     if (nVars <= 0)
     {
         EXCEPTION1(VisItException, "This does not appear to be a valid "

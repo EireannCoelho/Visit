@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <Variant.h>
+#include <StringHelpers.h>
 #include <Connection.h>
 #include <cstdlib>
 using namespace std;
@@ -2134,7 +2135,7 @@ Variant::SetValue(const JSONNode &data, const JSONNode &meta, bool)
         const string name = meta.GetString();
 
         if(isdigit(name[0])) //if it has digits then id else name
-            data_type = atoi(name.c_str());
+            data_type = StringHelpers::vstrtonum<int>(name.c_str());
         else
             data_type = NameToTypeID(name);
     }

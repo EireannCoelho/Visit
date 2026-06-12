@@ -8,6 +8,7 @@
 
 #include <avtCosmosPPFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <vector>
 
@@ -122,11 +123,11 @@ avtCosmosPPFileFormat::avtCosmosPPFileFormat(const char *fname)
 
                 string c;
                 ReadString(ifile, c);
-                cycles[i] = atoi(c.c_str());
+                cycles[i] = StringHelpers::vstrtonum<int>(c.c_str());
 
                 string t;
                 ReadString(ifile, t);
-                times[i] = atof(t.c_str());
+                times[i] = StringHelpers::vstrtonum<double>(t.c_str());
 
                 string tmp;
                 ReadString(ifile, tmp);
@@ -148,11 +149,11 @@ avtCosmosPPFileFormat::avtCosmosPPFileFormat(const char *fname)
 
                 string c;
                 ReadString(ifile, c);
-                cycles[i] = atoi(c.c_str());
+                cycles[i] = StringHelpers::vstrtonum<int>(c.c_str());
 
                 string t;
                 ReadString(ifile, t);
-                times[i] = atof(t.c_str());
+                times[i] = StringHelpers::vstrtonum<double>(t.c_str());
 
                 string tmp;
                 ReadString(ifile, tmp);

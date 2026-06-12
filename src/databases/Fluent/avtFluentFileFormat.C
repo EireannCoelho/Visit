@@ -8,6 +8,7 @@
 
 // Default
 #include <avtFluentFileFormat.h>
+#include <StringHelpers.h>
 #include <string>
 #include <vtkFloatArray.h>
 #include <vtkRectilinearGrid.h>
@@ -450,7 +451,7 @@ int avtFluentFileFormat::GetCaseIndex()
     {
     sindex.push_back(CaseBuffer.at(i++));
     }
-  return atoi(sindex.c_str());
+  return StringHelpers::vstrtonum<int>(sindex.c_str());
 }
 
 //----------------------------------------------------------------------------
@@ -493,7 +494,7 @@ int avtFluentFileFormat::GetDataIndex()
     {
     sindex.push_back(DataBuffer.at(i++));
     }
-  return atoi(sindex.c_str());
+  return StringHelpers::vstrtonum<int>(sindex.c_str());
 }
 
 //----------------------------------------------------------------------------
@@ -2278,7 +2279,7 @@ int avtFluentFileFormat::GetDimension()
   int start = CaseBuffer.find('(', 1);
   //int end = CaseBuffer.find(')',1);
   string info = CaseBuffer.substr(start+4, 1 );
-  return atoi(info.c_str());
+  return StringHelpers::vstrtonum<int>(info.c_str());
 }
 
 //----------------------------------------------------------------------------

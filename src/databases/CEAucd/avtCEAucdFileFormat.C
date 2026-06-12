@@ -7,6 +7,7 @@
 
 #include <avtCEAucdFileFormat.h>
 
+#include <StringHelpers.h>
 #include <FichierU.h>
 #include <vtkCEAucdReader.h>
 
@@ -143,8 +144,8 @@ avtCEAucdFileFormat::ReadRootFile(void)
     }
     else
     {
-        dtime = atof(stem.c_str());
-        cycle = atoi(stem.c_str());
+        dtime = StringHelpers::vstrtonum<double>(stem.c_str());
+        cycle = StringHelpers::vstrtonum<int>(stem.c_str());
         dimension = 3;
     }
 

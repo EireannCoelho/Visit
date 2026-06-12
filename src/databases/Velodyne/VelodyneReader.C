@@ -4,6 +4,7 @@
 //
 
 #include <string.h>
+#include <StringHelpers.h>
 #include <cstdlib>
 
 #ifndef DEBUG_TEST
@@ -923,7 +924,7 @@ readMeshFltArray( int grp, const char* name, int bufsz, float* val, int* ndim, i
   if( strcmp( hvn, "HV_" )!=0 ) 
     return readFltArray( gid, name, bufsz, val, ndim, dims );
   else {
-    int ind = atoi(name+3)-1;
+    int ind = StringHelpers::vstrtonum<int>(name+3)-1;
     return readHVarray( gid, ind, bufsz, val, ndim, dims );
   }
 }

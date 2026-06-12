@@ -1,5 +1,6 @@
 #include <AMRreaderInterface.h>
 
+#include <StringHelpers.h>
 const char* AMRreaderInterface::amr_grpname="AMR";
 const char* AMRreaderInterface::amr_dimname="BlockDim";
 const char* AMRreaderInterface::amr_time_name="SimuTime";
@@ -54,7 +55,7 @@ InstantiateAMRreader()
     int typ=0;
     char* amrlvl=getenv("AMRLEVEL");
     if( amrlvl )
-        typ = atoi(amrlvl);
+        typ = StringHelpers::vstrtonum<int>(amrlvl);
 
     AMRreaderInterface *reader = NULL;
     switch(typ)

@@ -8,6 +8,7 @@
 
 #include <avtOVERFLOWFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 
 #include <vtkFloatArray.h>
@@ -732,7 +733,7 @@ avtOVERFLOWFileFormat::GetVar(int domain, const char *varname)
         EXCEPTION1(InvalidVariableException, varname);
     }
 
-    int varindex = atoi(&varname[1]) - 1;
+    int varindex = StringHelpers::vstrtonum<int>(&varname[1]) - 1;
     if (varindex < 0 || varindex >= nq)
     {
         EXCEPTION1(InvalidVariableException, varname);

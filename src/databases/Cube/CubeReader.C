@@ -1,6 +1,7 @@
 #include "CubeReader.h"
 
 #include <InvalidFilesException.h>
+#include <StringHelpers.h>
 #include <DebugStream.h>
 using namespace std;
 
@@ -84,10 +85,10 @@ void CubeReader::readMetaData(bool keepFileOpen) {
   istringstream iss(header);
   copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
   if( tokens.size() >= 4 ){
-    natoms   = atoi( tokens[0].c_str() );
-    x_origin = atof( tokens[1].c_str() );
-    y_origin = atof( tokens[2].c_str() );
-    z_origin = atof( tokens[3].c_str() );
+    natoms   = StringHelpers::vstrtonum<int>( tokens[0].c_str() );
+    x_origin = StringHelpers::vstrtonum<double>( tokens[1].c_str() );
+    y_origin = StringHelpers::vstrtonum<double>( tokens[2].c_str() );
+    z_origin = StringHelpers::vstrtonum<double>( tokens[3].c_str() );
   }else{
      errorString = "Cube reader: Error in line 3. Too few entries to determine number of atoms and origin (expected 4).";
      return;
@@ -114,10 +115,10 @@ void CubeReader::readMetaData(bool keepFileOpen) {
   iss.str(header);
   copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
   if( tokens.size() >= 4 ){
-      x_size = atoi( tokens[0].c_str() );
-      dx[0]  = atof( tokens[1].c_str() );
-      dx[1]  = atof( tokens[2].c_str() );
-      dx[2]  = atof( tokens[3].c_str() );
+      x_size = StringHelpers::vstrtonum<int>( tokens[0].c_str() );
+      dx[0]  = StringHelpers::vstrtonum<double>( tokens[1].c_str() );
+      dx[1]  = StringHelpers::vstrtonum<double>( tokens[2].c_str() );
+      dx[2]  = StringHelpers::vstrtonum<double>( tokens[3].c_str() );
   }else{
      errorString = "Cube reader: Error in line 4: Too few entries to determine x grid (expected 4).";
      return;
@@ -138,10 +139,10 @@ void CubeReader::readMetaData(bool keepFileOpen) {
   iss.str(header);
   copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
   if( tokens.size() >= 4 ){
-      y_size = atoi( tokens[0].c_str() );
-      dy[0]  = atof( tokens[1].c_str() );
-      dy[1]  = atof( tokens[2].c_str() );
-      dy[2]  = atof( tokens[3].c_str() );
+      y_size = StringHelpers::vstrtonum<int>( tokens[0].c_str() );
+      dy[0]  = StringHelpers::vstrtonum<double>( tokens[1].c_str() );
+      dy[1]  = StringHelpers::vstrtonum<double>( tokens[2].c_str() );
+      dy[2]  = StringHelpers::vstrtonum<double>( tokens[3].c_str() );
   }else{
      errorString = "Cube reader: Error in line 5: Too few entries to determine y grid (expected 4).";
      return;
@@ -161,10 +162,10 @@ void CubeReader::readMetaData(bool keepFileOpen) {
   iss.str(header);
   copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
   if( tokens.size() >= 4 ){
-      z_size = atoi( tokens[0].c_str() );
-      dz[0]  = atof( tokens[1].c_str() );
-      dz[1]  = atof( tokens[2].c_str() );
-      dz[2]  = atof( tokens[3].c_str() );
+      z_size = StringHelpers::vstrtonum<int>( tokens[0].c_str() );
+      dz[0]  = StringHelpers::vstrtonum<double>( tokens[1].c_str() );
+      dz[1]  = StringHelpers::vstrtonum<double>( tokens[2].c_str() );
+      dz[2]  = StringHelpers::vstrtonum<double>( tokens[3].c_str() );
   }else{
      errorString = "Cube reader: Error in line 6: Too few entries to determine x grid (expected 4).";
      return;
@@ -200,11 +201,11 @@ void CubeReader::readMetaData(bool keepFileOpen) {
     iss.str(header);
     copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
     if( tokens.size() >= 5 ){
-      atom_types.push_back( atoi( tokens[0].c_str() ) );
-      //isotope = atof( tokens[1].c_str() );
-      atom_locations.push_back( atof( tokens[2].c_str() ) );
-      atom_locations.push_back( atof( tokens[3].c_str() ) );
-      atom_locations.push_back( atof( tokens[4].c_str() ) );
+      atom_types.push_back( StringHelpers::vstrtonum<int>( tokens[0].c_str() ) );
+      //isotope = StringHelpers::vstrtonum<double>( tokens[1].c_str() );
+      atom_locations.push_back( StringHelpers::vstrtonum<double>( tokens[2].c_str() ) );
+      atom_locations.push_back( StringHelpers::vstrtonum<double>( tokens[3].c_str() ) );
+      atom_locations.push_back( StringHelpers::vstrtonum<double>( tokens[4].c_str() ) );
     }else{
       errorString = "Cube reader: Error while parsing atoms. At least one of the atoms is not defined completely (expected 5 entried per atom).";
       return;
@@ -226,14 +227,14 @@ void CubeReader::readMetaData(bool keepFileOpen) {
     iss.str(header);
     copy(istream_iterator<string>(iss), istream_iterator<string>(), back_inserter<vector<string> >(tokens));
     int norbitals;
-    norbitals = atoi(tokens[0].c_str() );
+    norbitals = StringHelpers::vstrtonum<int>(tokens[0].c_str() );
     if( tokens.size() < (norbitals+1) ){
         errorString = "Cube reader: Number of orbitals does not match the number of orbitals given.";
         return;
     }
     debug4 << "Found " << norbitals << " orbitals" << endl;
     for (int o=1;o<=norbitals; o++) {
-      orbitals.push_back( atoi( tokens[o].c_str() ) );
+      orbitals.push_back( StringHelpers::vstrtonum<int>( tokens[o].c_str() ) );
     debug4 << "        "<< orbitals[o-1] << endl;
     }
   }else{
@@ -362,7 +363,7 @@ void CubeReader::GetOrbitalValues(float* vals, const char* varname) {
   //size_t found_k = var.find(keyword.c_str(),0,keyword.length());
   string num_str = var.substr(keyword.length(), var.length()-keyword.length());
   debug4 << "num_str = " << num_str;
-  int orbital_num = atoi(num_str.c_str());
+  int orbital_num = StringHelpers::vstrtonum<int>(num_str.c_str());
   debug4 << "determined target orbital_num to be " << orbital_num << endl;
 
 

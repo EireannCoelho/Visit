@@ -8,6 +8,7 @@
 
 #include <avtWellLogsFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <fstream>
 #include <iostream>
@@ -236,13 +237,13 @@ avtWellLogsFileFormat::ReadFile(void)
                     wellIds.push_back((int)wellNames.size()-1);
                 }
                 else if (utm83EId == idx)
-                    X.push_back(atof(s));
+                    X.push_back(StringHelpers::vstrtonum<double>(s));
                 else if (utm83NId == idx)
-                    Y.push_back(atof(s));
+                    Y.push_back(StringHelpers::vstrtonum<double>(s));
                 else if (wellBottomId == idx)
-                    Z1.push_back(atof(s));
+                    Z1.push_back(StringHelpers::vstrtonum<double>(s));
                 else if (groundElevationId == idx || depenvId == idx)
-                    Z2.push_back(atof(s));
+                    Z2.push_back(StringHelpers::vstrtonum<double>(s));
             }
             else
             {
@@ -250,13 +251,13 @@ avtWellLogsFileFormat::ReadFile(void)
                 if (wellId == idx)
                     twellName = s;
                 else if (utm83EId == idx)
-                    tX = (atof(s));
+                    tX = (StringHelpers::vstrtonum<double>(s));
                 else if (utm83NId == idx)
-                    tY = (atof(s));
+                    tY = (StringHelpers::vstrtonum<double>(s));
                 else if (wellBottomId == idx)
-                    tZ = (atof(s));
+                    tZ = (StringHelpers::vstrtonum<double>(s));
                 else if (depenvId == idx)
-                    tD = (atof(s));
+                    tD = (StringHelpers::vstrtonum<double>(s));
             }
             s = next;
             idx++;

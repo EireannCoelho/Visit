@@ -1125,7 +1125,7 @@ avtVTKFileReader::GetVar(int domain, const char *real_name)
     if (strstr(var, VARNAME) != NULL)
     {
         const char *numstr = var + strlen(VARNAME);
-        int num = atoi(numstr);
+        int num = StringHelpers::vstrtonum<int>(numstr);
         int npointvars = dataset->GetPointData()->GetNumberOfArrays();
         if (num < npointvars)
         {

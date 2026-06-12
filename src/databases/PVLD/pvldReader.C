@@ -2,6 +2,7 @@
 #ifndef _WIN32
 #include <dirent.h>
 #endif
+#include <StringHelpers.h>
 #include <sys/types.h>
 
 #include <map>
@@ -24,7 +25,7 @@ using std::string;
 
 static int STOI(const std::string &s)
 {
-    return atoi(s.c_str());
+    return StringHelpers::vstrtonum<int>(s.c_str());
 }
 
 void OutputVectorInt( ostream& os, const string& cmt, const vector<int>& vec )
@@ -1947,7 +1948,7 @@ ReadInfo( hid_t file_id, const char* name,
             }
             else
             {
-                npart = atoi(spt);
+                npart = StringHelpers::vstrtonum<int>(spt);
                 if( npart>0 )
                 {
                     part.resize( npart+1 );

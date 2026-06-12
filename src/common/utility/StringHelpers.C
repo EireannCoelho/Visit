@@ -1272,18 +1272,11 @@ StringHelpers::UpperCase(const std::string &src)
 bool 
 StringHelpers::StringToInt(const string &input, int &output)
 {
-    bool valid 
-        = input.find_first_not_of(" 0123456789") == std::string::npos;
-    if(!valid) return false;
-    
-    output = atoi(input.c_str());
-    //
-    //  Check for conversion errors
-    //
-    if(output == 0 && input != "0") 
+    // ParseRange expects non-negative decimal integers only.
+    if (input.find_first_not_of(" 0123456789") != std::string::npos)
         return false;
 
-    return true;
+    return try_vstrtonum<int>(input.c_str(), &output, NULL, 10);
 }
 //
 // ****************************************************************************

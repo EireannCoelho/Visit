@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <MapNode.h>
+#include <StringHelpers.h>
 #include <Connection.h>
 #include <visitstream.h>
 #include <cstdlib>
@@ -605,7 +606,7 @@ MapNode::SetJValue(const JSONNode& data, const JSONNode& metadata, bool decodeSt
     {
         const string name = metadata.GetString();
 
-        data_type = isdigit(name[0]) ? atoi(name.c_str()) :
+        data_type = isdigit(name[0]) ? StringHelpers::vstrtonum<int>(name.c_str()) :
                                        NameToTypeID(name);
     }
 

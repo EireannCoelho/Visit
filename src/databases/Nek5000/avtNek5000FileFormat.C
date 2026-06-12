@@ -7,6 +7,7 @@
 // ************************************************************************* //
 
 #include <avtNek5000FileFormat.h>
+#include <StringHelpers.h>
 #ifndef WIN32
 #include <unistd.h>
 #else
@@ -2334,8 +2335,8 @@ avtNek5000FileFormat::UpdateCyclesAndTimes()
     {
         string tString, cString;
         f >> dummy >> dummy >> dummy >> dummy >> tString >> cString >> v;  //skip #blocks and block size
-        t = atof(tString.c_str());
-        c = atoi(cString.c_str());
+        t = StringHelpers::vstrtonum<double>(tString.c_str());
+        c = StringHelpers::vstrtonum<int>(cString.c_str());
     }
     else
     {
@@ -2484,7 +2485,7 @@ avtNek5000FileFormat::GetDomainSizeAndVarOffset(int iTimestep, const char *var,
             if (bHasTemperature)
                 iNumPrecedingFloats += 1;
 
-            int iSField = atoi(var+1);
+            int iSField = StringHelpers::vstrtonum<int>(var+1);
             //iSField should be between 1..iNumSFields, inclusive
             iNumPrecedingFloats += iSField-1;
         }

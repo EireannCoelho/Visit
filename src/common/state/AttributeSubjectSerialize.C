@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <AttributeSubjectSerialize.h>
+#include <StringHelpers.h>
 #include <Connection.h>
 #include <SocketConnection.h>
 #include <MapNode.h>
@@ -551,7 +552,7 @@ AttributeSubjectSerialize::WriteToBuffer(MapNode *mapnode,
         }
         else
         {
-            int id = atoi(name.c_str());//data->operator [](name).GetInt();
+            int id = StringHelpers::vstrtonum<int>(name.c_str());//data->operator [](name).GetInt();
             WriteToBuffer(mc,write,id,totalLen,totalSize);
         }
     }
@@ -646,7 +647,7 @@ AttributeSubjectSerialize::WriteToBuffer(const JSONNode &node,
 //    {
 ////        const std::string name = metadata.GetString();
 
-////        data_type = isdigit(name[0]) ? atoi(name.c_str()) :
+////        data_type = isdigit(name[0]) ? StringHelpers::vstrtonum<int>(name.c_str()) :
 ////                                       Variant::NameToTypeID(name);
 //        //std::cerr << "entry not handled" << std::endl;
 //        //return;
@@ -911,7 +912,7 @@ AttributeSubjectSerialize::WriteToBuffer(const JSONNode &node,
         JSONNode::JSONObject::const_iterator mitr = mobject.begin();
 
         for(;itr != object.end(); ++itr,++mitr) {
-            int cid = atoi(itr->first.c_str());
+            int cid = StringHelpers::vstrtonum<int>(itr->first.c_str());
             WriteToBuffer(itr->second,mitr->second,
                           write,cid,totalLen,totalSize);
         }

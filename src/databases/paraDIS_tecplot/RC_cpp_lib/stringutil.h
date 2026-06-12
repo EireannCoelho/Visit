@@ -1,5 +1,6 @@
 #ifndef TSB_STRING_UTIL_H
 #define TSB_STRING_UTIL_H
+#include <StringHelpers.h>
 #include <string>
 #include <string.h>
 #include <stdio.h>
@@ -243,12 +244,12 @@ using namespace boost;
 // -0.300000000000000D+01 as well as "normal" cases like this: 3.0
 template <class T> 
 T stringToNum(string &inString, T &num) {
-  num = static_cast<T>(strtod(inString.c_str(), NULL));  //gets most of the cases  
+  num = static_cast<T>(StringHelpers::vstrtonum<double>(inString.c_str()));  //gets most of the cases  
   boost::char_separator<char> sep("D");
   tokenizer  tokens(inString, sep);
   tokenizer::iterator pos = tokens.begin(); 
   if (++pos != tokens.end()) {     
-    double exponent = strtod((*pos).c_str(), NULL); 
+    double exponent = StringHelpers::vstrtonum<double>((*pos).c_str()); 
     if (exponent > 0) {
       while (exponent-- > 0)
     num *= 10; 

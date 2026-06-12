@@ -8,6 +8,7 @@
 
 #include <avtCaleFileFormat.h>
 
+#include <StringHelpers.h>
 #include <cstring>
 #include <string>
 #include <vector>
@@ -1433,7 +1434,7 @@ avtCaleFileFormat::GetCycleFromFilename(const char *f) const
         cycstr = static_cast<char*>(malloc(j+1*sizeof(char)));
         cycstr[j] = '\0';
         strncpy(cycstr,f+i+1,j);
-        c = atoi(cycstr);
+        c = StringHelpers::vstrtonum<int>(cycstr);
         debug4 << " cycle from name " << cycstr << endl;
         free(cycstr);
     }

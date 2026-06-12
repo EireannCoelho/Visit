@@ -8,6 +8,7 @@
 
 #include <Utility.h>
 
+#include <StringHelpers.h>
 #include <visit-config.h>
 #include <stdio.h>
 #include <string.h>
@@ -613,7 +614,7 @@ ConvertArgsToTunneledValues(const std::map<int,int> &portTunnelMap,
         }
         if (i<args.size()-1 && args[i] == "-port")
         {
-            int oldport = atoi(args[i+1].c_str());
+            int oldport = StringHelpers::vstrtonum<int>(args[i+1].c_str());
             if (portTunnelMap.count(oldport) <= 0)
                 return false;
             int newport = portTunnelMap.find(oldport)->second;

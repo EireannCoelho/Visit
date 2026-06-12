@@ -14,9 +14,11 @@
 #include <set>
 #include <string>
 #include <vector>
+#include <cctype>
 #include <cerrno>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 
 #include <maptypes.h>  // for CIStringSet, CIStringSetVector defs
 
@@ -98,6 +100,133 @@ namespace StringHelpers
     std::string UTILITY_API  EscapeSpecialChars(const std::string &str);
 
 // ****************************************************************************
+//  Function: vstrtonum / try_vstrtonum
+//
+//  Purpose: Replacement for strtoX() and atoX() when reading ASCII numeric
+//           data. Performs errno and endptr checks and optionally emits
+//           error messages with token and line context.
+//
+//  Use vstrtonum when a default value on failure is acceptable.
+//  Use try_vstrtonum when the caller needs fail-on-error semantics.
+//
+//  Mark C. Miller, Wed Jan 10 17:10:21 PST 2024
+//  Eric Coelho, Jun 2025 - added try_vstrtonum for issue #19215
+// ****************************************************************************
+
+    template<typename T>
+    inline T _vstrtonum(char const *numstr, char **eptr, int base);
+
+#define _VSTRTONUMI(T,F) \
+    template<> inline T _vstrtonum<T>(char const *numstr, char **eptr, int base) \
+    { return static_cast<T>(F(numstr, eptr, base)); }
+    _VSTRTONUMI(int, std::strtol)
+    _VSTRTONUMI(long, std::strtol)
+    _VSTRTONUMI(long long, std::strtoll)
+#undef _VSTRTONUMI
+
+#define _VSTRTONUMU(T,F) \
+    template<> inline T _vstrtonum<T>(char const *numstr, char **eptr, int base) \
+    { \
+        char const *s = numstr; \
+        while (isspace(static_cast<unsigned char>(*s))) s++; \
+        T retval = static_cast<T>(F(numstr, eptr, base)); \
+        if (*s == '-') errno = EDOM; \
+        return retval; \
+    }
+    _VSTRTONUMU(unsigned int, std::strtoul)
+    _VSTRTONUMU(unsigned long, std::strtoul)
+    _VSTRTONUMU(unsigned long long, std::strtoull)
+#undef _VSTRTONUMU
+
+    template<typename T>
+    inline T _vstrtonum(char const *numstr, char **eptr, int /* unused */)
+    {
+        return static_cast<T>(strtold(numstr, eptr));
+    }
+
+    // dummy ostream for default (no ostream) cases
+    static std::ostream NO_OSTREAM(std::cerr.rdbuf());
+
+    template<typename T>
+    inline bool try_vstrtonum(char const *numstr, T *retval,
+                              char **eptr = NULL, int base = 10)
+    {
+        if (numstr == NULL || retval == NULL)
+            return false;
+
+        char *_eptr = NULL;
+        char **_eptrptr = eptr ? eptr : &_eptr;
+        errno = 0;
+        T val = _vstrtonum<T>(numstr, _eptrptr, base);
+        if (errno != 0)
+            return false;
+        if (*_eptrptr == numstr)
+            return false;
+
+        // When no endptr is supplied, the entire token must be numeric.
+        if (eptr == NULL)
+        {
+            char *p = *_eptrptr;
+            while (*p != '\0' && isspace(static_cast<unsigned char>(*p)))
+                ++p;
+            if (*p != '\0')
+                return false;
+        }
+
+        *retval = val;
+        return true;
+    }
+
+    template<typename T>
+    inline T vstrtonum(char const *numstr, char **eptr = NULL,
+                       int base = 10, T dfltval = 0,
+                       std::ostream &errstrm = NO_OSTREAM, size_t lno = 0)
+    {
+        char *_eptr = NULL;
+        char **_eptrptr = eptr ? eptr : &_eptr;
+        errno = 0;
+        T retval = _vstrtonum<T>(numstr, _eptrptr, base);
+        int errno_save = errno;
+        bool parse_error = false;
+
+        if (errno_save != 0)
+            parse_error = true;
+        if (*_eptrptr == numstr)
+            parse_error = true;
+
+        if (!parse_error && eptr == NULL)
+        {
+            char *p = *_eptrptr;
+            while (*p != '\0' && isspace(static_cast<unsigned char>(*p)))
+                ++p;
+            if (*p != '\0')
+                parse_error = true;
+        }
+
+        if (parse_error)
+        {
+            retval = dfltval;
+            if (&errstrm != &NO_OSTREAM)
+            {
+                if (lno > 0)
+                    errstrm << "Line " << lno << ": ";
+                if (errno_save != 0)
+                    errstrm << "Can't convert \"" << numstr << "\" to a number (\""
+                            << strerror(errno_save) << "\")" << std::endl;
+                else if (*_eptrptr == numstr)
+                    errstrm << "Can't convert \"" << numstr
+                            << "\" to a number (no digits to convert)" << std::endl;
+                else
+                    errstrm << "Can't convert \"" << numstr
+                            << "\" to a number (trailing non-numeric characters)"
+                            << std::endl;
+            }
+        }
+
+        return retval;
+    }
+
+// ****************************************************************************
 //  Function: str_to_u_numeric
 //
 //  Purpose: Converts a string value into an unsigned numeric type as given by
@@ -116,54 +245,24 @@ namespace StringHelpers
 //    Tom Fogal, Tue Sep 23 11:08:02 MDT 2008
 //    Removed a statically-false branch which was causing an annoying warning.
 //
+//    Eric Coelho, Jun 2025
+//    Delegate to try_vstrtonum for issue #19215.
+//
 // ****************************************************************************
     template<typename UT>
     MUST_CHECK bool str_to_u_numeric(const char * const s, UT *retval)
     {
-        // strtoul() will happily convert a negative string into an unsigned
-        // integer.  Do a simple check and bail out if we're given a negative
-        // number.
-        if(s[0] == '-')
-        {
+        if (s == NULL || s[0] == '-')
             return false;
-        }
 
         const char *str = s;
         // get rid of leading 0's; they confuse strtoul.
-        if(str[0] == '0' && str[1] != '\0' && str[1] != 'x')
+        if (str[0] == '0' && str[1] != '\0' && str[1] != 'x' && str[1] != 'X')
         {
-            while(*str == '0') { ++str; }
+            while (*str == '0') { ++str; }
         }
 
-        // One might want to think about switching this to an `unsigned long
-        // long' and using `strtoull' below.  That will catch more cases, but
-        // this is more portable.
-        unsigned long ret;
-        char *end;
-        errno = 0;
-        ret = strtoul(str, &end, 0);
-        *retval = static_cast<UT>(ret);
-        switch(errno)
-        {
-            case 0: /* success */ break;
-            case ERANGE:
-                // Constant does not fit in sizeof(unsigned long) bytes.
-                return false;
-                break;
-            case EINVAL:
-                // Bad base (3rd arg) given; this should be impossible.
-                return false;
-                break;
-            default:
-                // Unknown error.
-                return false;
-                break;
-        }
-        if(end == s) {
-            // junk characters start the string .. is this a number?
-            return false;
-        }
-        return true;
+        return try_vstrtonum<UT>(str, retval, NULL, 0);
     }
 }
 #endif

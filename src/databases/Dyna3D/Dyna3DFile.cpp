@@ -4,6 +4,7 @@
 
 #include <Dyna3DFile.h>
 
+#include <StringHelpers.h>
 #include <string.h>
 
 #include <set>
@@ -922,17 +923,17 @@ Dyna3DFile::ReadFile(const std::string &name, int nLines)
                     char *valstart = line + 53;
                     char *valend = valstart + 73;
                     *valend = '\0';
-                    pt[2] = atof(valstart);
+                    pt[2] = StringHelpers::vstrtonum<double>(valstart);
     
                     valstart -= 20;
                     valend   -= 20;
                     *valend = '\0';
-                    pt[1] = atof(valstart);
+                    pt[1] = StringHelpers::vstrtonum<double>(valstart);
 
                     valstart -= 20;
                     valend   -= 20;
                     *valend = '\0';
-                    pt[0] = atof(valstart);
+                    pt[0] = StringHelpers::vstrtonum<double>(valstart);
 
                     // Insert the point.
                     pts->InsertNextPoint(pt);
@@ -966,42 +967,42 @@ Dyna3DFile::ReadFile(const std::string &name, int nLines)
                     char *valstart = line + 69;
                     char *valend = valstart + INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[7] = atoi(valstart)-1;
+                    verts[7] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[6] = atoi(valstart)-1;
+                    verts[6] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[5] = atoi(valstart)-1;
+                    verts[5] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[4] = atoi(valstart)-1;
+                    verts[4] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[3] = atoi(valstart)-1;
+                    verts[3] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[2] = atoi(valstart)-1;
+                    verts[2] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[1] = atoi(valstart)-1;
+                    verts[1] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     valstart -= INDEX_FIELD_WIDTH;
                     valend -= INDEX_FIELD_WIDTH;
                     *valend = '\0';
-                    verts[0] = atoi(valstart)-1;
+                    verts[0] = StringHelpers::vstrtonum<int>(valstart)-1;
     
                     // Insert the hex cell.
                     ugrid->InsertNextCell(VTK_HEXAHEDRON, 8, verts);
@@ -1010,7 +1011,7 @@ Dyna3DFile::ReadFile(const std::string &name, int nLines)
                     if(matNumbers != 0)
                     {
                         line[13] = '\0';
-                        matNumbers[cellid] = atoi(line+11);
+                        matNumbers[cellid] = StringHelpers::vstrtonum<int>(line+11);
                     }
                     ++cellid;
                 }
@@ -1037,17 +1038,17 @@ Dyna3DFile::ReadFile(const std::string &name, int nLines)
                     char *valstart = line + 28;
                     char *valend = valstart + VEL_FIELD_WIDTH;
                     *valend = '\0';
-                    vel[2] = atof(valstart);
+                    vel[2] = StringHelpers::vstrtonum<double>(valstart);
     
                     valstart -= VEL_FIELD_WIDTH;
                     valend -= VEL_FIELD_WIDTH;
                     *valend = '\0';
-                    vel[1] = atof(valstart);
+                    vel[1] = StringHelpers::vstrtonum<double>(valstart);
     
                     valstart -= VEL_FIELD_WIDTH;
                     valend -= VEL_FIELD_WIDTH;
                     *valend = '\0';
-                    vel[0] = atof(valstart);
+                    vel[0] = StringHelpers::vstrtonum<double>(valstart);
 
                     velocity->SetTuple(node, vel);
                 }

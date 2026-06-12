@@ -13,6 +13,7 @@
 
 #include <avtPixieFileFormat.h>
 
+#include <StringHelpers.h>
 #include <vtkCellData.h>
 #include <vtkCellType.h>
 #include <vtkExtentTranslator.h>
@@ -2308,9 +2309,9 @@ avtPixieFileFormat::GetVariableList(hid_t group, const char *name,
 
             int cycle;
             if (varName[9] == '_')
-                cycle = atoi(varName.substr(10).c_str());
+                cycle = StringHelpers::vstrtonum<int>(varName.substr(10).c_str());
             else
-                cycle = atoi(varName.substr(9).c_str());
+                cycle = StringHelpers::vstrtonum<int>(varName.substr(9).c_str());
             info->This->cycles.push_back(cycle);
         }
 

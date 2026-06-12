@@ -1,4 +1,5 @@
 #include <hdf5.h>
+#include <StringHelpers.h>
 #include <visit-hdf5.h>
 #include <avtGhostData.h>
 #if HDF5_VERSION_GE(1,8,1)
@@ -4483,7 +4484,7 @@ void avtVsFileFormat::UpdateCyclesAndTimes(avtDatabaseMetaData* md)
                           << "Step is \"" << step << "\""
                           << std::endl;
 
-        timeStep = atoi(step.c_str());
+        timeStep = StringHelpers::vstrtonum<int>(step.c_str());
 
         VsLog::debugLog() << CLASSFUNCLINE
                           <<"Converted to integer is \"" << timeStep << "\""

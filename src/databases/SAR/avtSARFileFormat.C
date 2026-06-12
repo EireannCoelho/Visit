@@ -8,6 +8,7 @@
 
 #include <avtSARFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 
 #include <vtkFloatArray.h>
@@ -68,9 +69,9 @@ avtSARFileFormat::avtSARFileFormat(const char *filename)
                           "Name must be of the form <text>####x####x####.sar");
     }
 
-    nX = atoi(filename + xStart);
-    nY = atoi(filename + yStart);
-    nZ = atoi(filename + zStart);
+    nX = StringHelpers::vstrtonum<int>(filename + xStart);
+    nY = StringHelpers::vstrtonum<int>(filename + yStart);
+    nZ = StringHelpers::vstrtonum<int>(filename + zStart);
 
     if (nX <= 0 || nY <= 0 || nZ <= 0)
     {

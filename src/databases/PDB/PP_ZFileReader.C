@@ -3469,7 +3469,7 @@ PP_ZFileReader::GetVar(int state, const char *var)
         std::string::size_type d = anStart + compBase.size();
         while (d < varStr.size())
         {
-            dimIdx[j++] = atoi(varStr.substr(d,3).c_str());
+            dimIdx[j++] = StringHelpers::vstrtonum<int>(varStr.substr(d,3).c_str());
             d += 4;
         }
         isArrayComponent = true;

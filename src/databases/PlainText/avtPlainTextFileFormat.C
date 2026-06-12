@@ -540,7 +540,7 @@ avtPlainTextFileFormat::ReadFile()
                 }
                 else
                 {
-                    double value = atof(start);
+                    double value = StringHelpers::vstrtonum<double>(start);
                     row.push_back(value);
                 }
                 start = end+1;
@@ -577,7 +577,7 @@ avtPlainTextFileFormat::ReadFile()
                     }
                     else
                     {
-                        double value = atof(start);
+                        double value = StringHelpers::vstrtonum<double>(start);
                         row.push_back(value);
                     }
                 }

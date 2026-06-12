@@ -80,6 +80,51 @@ int main(int argc, char **argv)
        s_to_num_tmp != 2147483648UL)
         falseNegatives.push_back(__LINE__);
 
+    if(str_to_u_numeric<size_t>("-1", &s_to_num_tmp) == true)
+        falsePositives.push_back(__LINE__);
+
+    //
+    // Test vstrtonum / try_vstrtonum
+    //
+    {
+        int ival = 0;
+        double dval = 0.0;
+        char *endptr = NULL;
+
+        if (!try_vstrtonum<int>("42", &ival) || ival != 42)
+            falseNegatives.push_back(__LINE__);
+        if (!try_vstrtonum<int>("  -7  ", &ival) || ival != -7)
+            falseNegatives.push_back(__LINE__);
+        if (try_vstrtonum<int>("abc", &ival))
+            falsePositives.push_back(__LINE__);
+        if (try_vstrtonum<int>("", &ival))
+            falsePositives.push_back(__LINE__);
+        if (try_vstrtonum<int>("12abc", &ival))
+            falsePositives.push_back(__LINE__);
+
+        if (!try_vstrtonum<double>("3.14", &dval) || dval < 3.13 || dval > 3.15)
+            falseNegatives.push_back(__LINE__);
+        if (!try_vstrtonum<double>("1.5e2", &dval) || dval < 149.0 || dval > 151.0)
+            falseNegatives.push_back(__LINE__);
+        if (try_vstrtonum<double>("not-a-number", &dval))
+            falsePositives.push_back(__LINE__);
+
+        endptr = NULL;
+        dval = vstrtonum<double>("2.5 3.5", &endptr);
+        if (dval < 2.4 || dval > 2.6 || endptr == NULL || *endptr != ' ')
+            falseNegatives.push_back(__LINE__);
+
+        ival = vstrtonum<int>("bad", NULL, 10, -99);
+        if (ival != -99)
+            falseNegatives.push_back(__LINE__);
+
+        unsigned int uval = 0;
+        if (try_vstrtonum<unsigned int>("-5", &uval))
+            falsePositives.push_back(__LINE__);
+        if (!try_vstrtonum<unsigned int>("5", &uval) || uval != 5)
+            falseNegatives.push_back(__LINE__);
+    }
+
     {
         const std::string lgl_one = "libGL.so.1";
         const std::string lgl = "libGL.so";

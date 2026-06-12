@@ -31,6 +31,7 @@
 */
 
 #include <stdio.h>
+#include <StringHelpers.h>
 #include <stdlib.h>
 #include <unistd.h>
 #include <string.h>
@@ -97,7 +98,7 @@ static int check_verbose(void)
 {
   if (!sCheck) {
     if (getenv("DEBUG_VERBOSE")) {
-      sVerbose = atoi(getenv("DEBUG_VERBOSE"));
+      sVerbose = StringHelpers::vstrtonum<int>(getenv("DEBUG_VERBOSE"));
     }
     sCheck = 1;
   }

@@ -7,6 +7,7 @@
 // ************************************************************************* //
 
 #include <avtUintahFileFormat.h>
+#include <StringHelpers.h>
 #include <avtUintahOptions.h>
 
 #include <vtkPoints.h>
@@ -1327,7 +1328,7 @@ avtUintahFileFormat::GetMesh(int timestate, int domain, const char *meshname)
 
     int matlNo = -1;
     if (matl.compare("*") != 0)
-      matlNo = atoi(matl.c_str());
+      matlNo = StringHelpers::vstrtonum<int>(matl.c_str());
 
     // int t2 = visitTimer->StartTimer();
 
@@ -1379,7 +1380,7 @@ avtUintahFileFormat::GetMesh(int timestate, int domain, const char *meshname)
         // same as GetVar(timestate, domain, "particleID");
         int matlNo = -1;
         if (matl.compare("*") != 0)
-          matlNo = atoi(matl.c_str());
+          matlNo = StringHelpers::vstrtonum<int>(matl.c_str());
 
         ParticleDataRaw *pd = NULL;
 
@@ -1764,7 +1765,7 @@ avtUintahFileFormat::GetVar(int timestate, int domain, const char *varname)
 
     int matlNo = -1;
     if (matl.compare("*") != 0)
-      matlNo = atoi(matl.c_str());
+      matlNo = StringHelpers::vstrtonum<int>(matl.c_str());
 
     ParticleDataRaw *pd = NULL;
 
@@ -1992,7 +1993,7 @@ avtUintahFileFormat::GetVar(int timestate, int domain, const char *varname)
     {
       int matlNo = -1;
       if (matl.compare("All") != 0)
-        matlNo = atoi(matl.c_str());
+        matlNo = StringHelpers::vstrtonum<int>(matl.c_str());
 
 #ifdef SERIALIZED_READS
       int numProcs, rank;

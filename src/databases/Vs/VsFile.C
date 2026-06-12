@@ -6,6 +6,7 @@
  */
 
 #include <hdf5.h>
+#include <StringHelpers.h>
 #include <visit-hdf5.h>
 
 #include "VsFile.h"
@@ -37,7 +38,7 @@ VsFile::VsFile(VsRegistry* r, std::string name, hid_t id):
 //        
 //    std::string dumpNumberString = name.substr(underscoreLocation, (periodLocation - underscoreLocation));
 //    VsLog::errorLog() <<"DumpNumberString is: " <<dumpNumberString <<std::endl;
-//    dumpNumber = atoi(dumpNumberString.c_str());
+//    dumpNumber = StringHelpers::vstrtonum<int>(dumpNumberString.c_str());
 //    VsLog::errorLog() <<"Dump number is: " <<dumpNumber <<std::endl;
 //  }
   

@@ -93,6 +93,7 @@
 #include <vtkVertex.h>
 #include <vtkWedge.h>
 #include "DebugStream.h"
+#include <StringHelpers.h>
 
 #if !(defined(_WIN32) && !defined(__CYGWIN__) || defined(__LIBCATAMOUNT__))
 // for getpwnam() / getpwuid()
@@ -1219,7 +1220,7 @@ public:
           return true;
           }
         buf[charI] = '\0';
-        token = strtod(buf, NULL);
+        token = StringHelpers::vstrtonum<double>(buf);
         this->PutBack(c);
         break;
       case ';':

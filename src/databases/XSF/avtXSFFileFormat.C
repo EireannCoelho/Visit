@@ -8,6 +8,7 @@
 
 #include <avtXSFFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 
 #include <vtkCellArray.h>
@@ -545,7 +546,7 @@ avtXSFFileFormat::ReadAtomsForTimestep(int ts)
         Atom &a = currentAtoms[i];
         string species;
         in >> species;
-        a.e = atoi(species.c_str());
+        a.e = StringHelpers::vstrtonum<int>(species.c_str());
         if (a.e == 0)
             a.e = ElementNameToAtomicNumber(species.c_str());
         in >> a.x >> a.y >> a.z;

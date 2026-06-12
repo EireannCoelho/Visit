@@ -8,6 +8,7 @@
 
 #include "Dumpfile.h"
 #include <DebugStream.h>
+#include <StringHelpers.h>
 #include <DBOptionsAttributes.h>
 #include "debugutil.h"
 #include <vtkFloatArray.h>
@@ -37,7 +38,7 @@ Dumpfile::Dumpfile(const char* filename, const DBOptionsAttributes *rdatts) {
   */ 
   mVerbosity = (rdatts == NULL) ? 0: rdatts->GetInt(PARADIS_VERBOSITY); 
   char *cp = getenv("PARADIS_VERBOSITY"); 
-  if (cp) mVerbosity=atoi(cp); 
+  if (cp) mVerbosity=StringHelpers::vstrtonum<int>(cp); 
   else cp = (char*)"unset"; 
   dbprintf(1, "PARADIS_VERBOSITY variable is %s, verbosity of dumpfile reader set to %d\n", cp, mVerbosity); 
 
@@ -65,14 +66,14 @@ Dumpfile::Dumpfile(const char* filename, const DBOptionsAttributes *rdatts) {
   
   int enable = (rdatts == NULL) ? 0 : rdatts->GetBool(PARADIS_ENABLE_DEBUG_OUTPUT); 
   cp = getenv("PARADIS_ENABLE_DEBUG_OUTPUT"); 
-  if (cp) enable = atoi(cp); 
+  if (cp) enable = StringHelpers::vstrtonum<int>(cp); 
   else  {
     if (mVerbosity < 2) {
       cp = (char*)"unset"; 
     }
     else {
       cp = (char*)"1"; 
-      enable = atoi(cp); 
+      enable = StringHelpers::vstrtonum<int>(cp); 
     }
   }
   dbprintf(1, "PARADIS_ENABLE_DEBUG_OUTPUT variable is %s, so enable is %d\n", cp, enable); 
@@ -86,7 +87,7 @@ Dumpfile::Dumpfile(const char* filename, const DBOptionsAttributes *rdatts) {
     paraDIS_SetThreshold(rdatts->GetDouble(PARADIS_NN_ARM_THRESHOLD)); 
   cp = getenv("PARADIS_NN_ARM_THRESHOLD"); 
   if (cp)  {
-    paraDIS_SetThreshold(atof(cp));
+    paraDIS_SetThreshold(StringHelpers::vstrtonum<double>(cp));
   }
   else cp = (char*)"unset"; 
   dbprintf(1, "PARADIS_NN_ARM_THRESHOLD variable is %s\n", cp); 

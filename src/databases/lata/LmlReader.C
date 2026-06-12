@@ -29,6 +29,7 @@
 
 #define BUFSZ 1000
 #include <iostream>
+#include <StringHelpers.h>
 #include <EFichier.h>
 #include <LataDB.h>
 #include <LataFilter.h>
@@ -169,7 +170,7 @@ void lml_reader(const char * lmlfilename, const char * data_filename, LataDB & l
         elements.nb_comp_ = 6;
       } else if (motlu.debute_par("POLYEDRE_")) {
         lata_db.set_elemtype(tstep, elements.geometry_, motlu);
-        elements.nb_comp_ = atoi(((const char *)motlu) + strlen("polyedre_"));
+        elements.nb_comp_ = StringHelpers::vstrtonum<int>(((const char *)motlu) + strlen("polyedre_"));
         borne_index_min=-1;
       } else {
         Journal() << "Error reading TOPOLOGIE: unknown element type" << endl;

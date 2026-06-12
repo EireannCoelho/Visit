@@ -10,6 +10,7 @@
 
 #include <avtXdmfFileFormat.h>
 
+#include <StringHelpers.h>
 #include <vtkCharArray.h>
 #include <vtkDoubleArray.h>
 #include <vtkFloatArray.h>
@@ -913,7 +914,7 @@ avtXdmfFileFormat::GetNumberOfCellComponents(XdmfGrid* grid,
     std::vector<std::string>::const_iterator iter = tokens.begin();
     for (; iter != tokens.end(); ++iter)
     {
-        long val = atoi((*iter).c_str());
+        long val = StringHelpers::vstrtonum<int>((*iter).c_str());
         if (grid->GetTopology()->GetClass() == XDMF_STRUCTURED)
         {
             if (val - 1 > 0)
@@ -1061,7 +1062,7 @@ long avtXdmfFileFormat::GetNumberOfPoints(XdmfGrid * grid)
         std::vector<std::string> tokens(it, end);
         std::vector<std::string>::const_iterator iter = tokens.begin();
         for (; iter != tokens.end(); ++iter) {
-            long val = atoi((*iter).c_str());
+            long val = StringHelpers::vstrtonum<int>((*iter).c_str());
             if (val > 0) {
                 numPoints *= val;
             }

@@ -8,6 +8,7 @@
 
 #include <VisItInit.h>
 
+#include <StringHelpers.h>
 #include <stdio.h>
 #include <stdlib.h>
 #if defined(_WIN32)
@@ -243,7 +244,7 @@ VisItInit::Initialize(int &argc, char *argv[], int r, int n, bool strip, bool si
         {
             engineDebugRank = -1;
             if (i+1 < argc && isdigit(*(argv[i+1])))
-                engineDebugRank = atoi(argv[i+1]);
+                engineDebugRank = StringHelpers::vstrtonum<int>(argv[i+1]);
             else
                 cerr<<"Warning: debug engine rank not specified. Igorning.\n";
             if (engineDebugRank >= n)
@@ -272,7 +273,7 @@ VisItInit::Initialize(int &argc, char *argv[], int r, int n, bool strip, bool si
             {
                 debuglevel = 1;
                 if (i+1 < argc && isdigit(*(argv[i+1])))
-                   debuglevel = atoi(argv[i+1]);
+                   debuglevel = StringHelpers::vstrtonum<int>(argv[i+1]);
                 else
                    cerr << "Warning: debug level not specified, assuming 1\n";
 
@@ -305,7 +306,7 @@ VisItInit::Initialize(int &argc, char *argv[], int r, int n, bool strip, bool si
         else if (strcmp("-thread-debug", argv[i]) == 0)
         {
             if(i+1 < argc && isdigit(*(argv[i+1]))) 
-                threadDebugLogs = atoi(argv[i+1]);
+                threadDebugLogs = StringHelpers::vstrtonum<int>(argv[i+1]);
             else 
                 cerr << "Warning: number of threaded debug logs not specified, assuming 1\n";
         }
@@ -313,7 +314,7 @@ VisItInit::Initialize(int &argc, char *argv[], int r, int n, bool strip, bool si
         {
             if(i+1 < argc)
             {
-                debugStride = atoi(argv[i+1]);
+                debugStride = StringHelpers::vstrtonum<int>(argv[i+1]);
                 ++i;
             }
             else

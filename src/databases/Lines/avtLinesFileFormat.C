@@ -451,7 +451,7 @@ avtLinesFileFormat::GetPoint(istream &ifile, float &x, float &y, float &z,
     }
     zstr++;
 
-    z = (float) strtod(zstr, NULL);
+    z = (float) StringHelpers::vstrtonum<double>(zstr);
 
     // Should probably check z better, but...
     if (z == 0. && (strstr(zstr, "0") == NULL) )

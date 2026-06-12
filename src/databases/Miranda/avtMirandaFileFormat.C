@@ -9,6 +9,7 @@
 #include <avtMirandaFileFormat.h>
 
 
+#include <StringHelpers.h>
 #include <string>
 
 #ifdef _WIN32
@@ -631,7 +632,7 @@ avtMirandaFileFormat::GetFortranDouble( ifstream &f )
           s[ii] = 'e';
         }
     }
-  double r = atof(s.c_str());
+  double r = StringHelpers::vstrtonum<double>(s.c_str());
   return r;
 }
 

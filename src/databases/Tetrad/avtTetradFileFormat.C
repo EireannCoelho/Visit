@@ -8,6 +8,7 @@
 
 #include <avtTetradFileFormat.h>
 
+#include <StringHelpers.h>
 #include <stdlib.h>
 
 #include <vtkCellType.h>
@@ -366,7 +367,7 @@ avtTetradFileFormat::PopulateDatabaseMetaData(avtDatabaseMetaData *md,
         time_index_pair *pairs = new time_index_pair[ntimes];
         for (i = 0 ; i < ntimes ; i++)
         {
-            pairs[i].dtime  = atof(timesteps[i].c_str());
+            pairs[i].dtime  = StringHelpers::vstrtonum<double>(timesteps[i].c_str());
             pairs[i].index = i;
         }
         qsort(pairs, ntimes, sizeof(time_index_pair), TimeIndexPairSorter);
@@ -386,7 +387,7 @@ avtTetradFileFormat::PopulateDatabaseMetaData(avtDatabaseMetaData *md,
     vector<double> dtimesteps;
     for (i = 0 ; i < timesteps.size() ; i++)
     {
-        dtimesteps.push_back(atof(timesteps[i].c_str()));
+        dtimesteps.push_back(StringHelpers::vstrtonum<double>(timesteps[i].c_str()));
     }
     md->SetTimes(dtimesteps);
     md->SetTimesAreAccurate(true);

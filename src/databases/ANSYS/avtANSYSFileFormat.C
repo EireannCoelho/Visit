@@ -8,6 +8,7 @@
 
 #include <avtANSYSFileFormat.h>
 
+#include <StringHelpers.h>
 #include <algorithm>
 #include <errno.h>
 #include <stdio.h>
@@ -162,7 +163,7 @@ avtANSYSFileFormat::ActivateTimestep()
 //    Change how we read the lines so it is more robust.
 //
 //    Mark C. Miller, Thu Apr 13 16:28:01 PDT 2017
-//    Change atof() to strtod() and added some basic error checking of
+//    Change StringHelpers::vstrtonum<double>() to strtod() and added some basic error checking of
 //    read floating point values. Corrected logic for NBLOCK and EBLOCK
 //    parsing to interpret field count after *first* comma and not second.
 //    Changed interface to InterpretFormatString to accept field count arg.
@@ -331,7 +332,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
         {
             // Get whether this cell is real from column 0
             line[fieldWidth] = '\0';
-            bool realCell = atoi(line) > 0;
+            bool realCell = StringHelpers::vstrtonum<int>(line) > 0;
             if(!realCell)
             {
                 expectedLineLength = 0;
@@ -344,7 +345,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
             line[ncellsColumn * fieldWidth] = '\0';
             if(nverts == -1)
             {
-              nverts = atoi(line + (ncellsColumn-1) * fieldWidth);
+              nverts = StringHelpers::vstrtonum<int>(line + (ncellsColumn-1) * fieldWidth);
             }
 
             if(nverts == 8)
@@ -353,7 +354,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
                 char *valend   = valstart + fieldWidth;
                 for(int i = 0; i < 8; ++i)
                 {
-                    int ivalue = atoi(valstart);
+                    int ivalue = StringHelpers::vstrtonum<int>(valstart);
                     verts[7-i] = (ivalue > 0) ? (ivalue - 1) : ivalue;
                     valstart -= fieldWidth;
                     valend   -= fieldWidth;
@@ -373,7 +374,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
                 char *valend   = valstart + fieldWidth;
                 for(int i = 0; i < 8; ++i)
                 {
-                    int ivalue = atoi(valstart);
+                    int ivalue = StringHelpers::vstrtonum<int>(valstart);
                     verts[7-i] = (ivalue > 0) ? (ivalue - 1) : ivalue;
                     valstart -= fieldWidth;
                     valend   -= fieldWidth;
@@ -386,7 +387,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
                 *valend = '\0';
                 for(int i = 0; i < 2; ++i)
                 {
-                    int ivalue = atoi(valstart);
+                    int ivalue = StringHelpers::vstrtonum<int>(valstart);
                     verts[9-i] = (ivalue > 0) ? (ivalue - 1) : ivalue;
                     valstart -= fieldWidth;
                     valend   -= fieldWidth;
@@ -418,7 +419,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
             if(comma != 0)
             {
                 char *cols = comma + 1;
-                numFields = atoi(cols);
+                numFields = StringHelpers::vstrtonum<int>(cols);
                 debug4 << mName << "Coordinate data stored in "
                        << numFields << " columns." << endl;
                 char *comma2 = strstr(comma+1, ",");
@@ -468,7 +469,7 @@ avtANSYSFileFormat::ReadFile(const char *name, int nLines)
                   // these cells are wrong (they have the incorrect amount of vertices listed
                   // as well as repeated vertex ids) and we ignore them.
                   char *cols = comma + 1;
-                  numFields = atoi(cols);
+                  numFields = StringHelpers::vstrtonum<int>(cols);
                   debug4 << mName << "Connectivity data stored in "
                        << numFields << " columns." << endl;
                   recognized = true;

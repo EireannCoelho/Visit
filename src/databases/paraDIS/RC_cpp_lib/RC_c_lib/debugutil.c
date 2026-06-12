@@ -90,7 +90,7 @@ static int check_verbose(void)
 {
     if (!iCheck) {
         if (getenv("DEBUG_VERBOSE")) {
-            iVerbose = atoi(getenv("DEBUG_VERBOSE"));
+            iVerbose = (int) strtol(getenv("DEBUG_VERBOSE"), NULL, 10);
         }
         iCheck = 1;
     }

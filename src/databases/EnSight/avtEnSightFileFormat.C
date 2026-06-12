@@ -170,7 +170,7 @@ avtEnSightFileFormat::InstantiateReader(const char *fname_c)
         if(line.find("filename start number:") != std::string::npos)
         {
             std::string fileStart = line.substr(line.find(":")+1);
-            geomFileNameStart = atoi(fileStart.c_str());
+            geomFileNameStart = StringHelpers::vstrtonum<int>(fileStart.c_str());
         }
     }
 

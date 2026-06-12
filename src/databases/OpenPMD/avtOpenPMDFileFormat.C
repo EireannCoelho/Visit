@@ -7,6 +7,7 @@
 // ***************************************************************************
 #ifdef _WIN32
 #include <io.h>
+#include <StringHelpers.h>
 #else
 #include <unistd.h>
 #endif
@@ -174,7 +175,7 @@ avtOpenPMDFileFormat::GetCycles(std::vector<int> &cycles)
     for (std::vector<PMDIteration>::iterator it = iterations->begin() ;
          it != iterations->end(); ++it)
     {
-        cycle = atoi(it->name.c_str());
+        cycle = StringHelpers::vstrtonum<int>(it->name.c_str());
 
         // Store the cycles in the vector.
         cycles.push_back(cycle);

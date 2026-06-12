@@ -313,8 +313,8 @@ avtMFEMFileFormat::PopulateDatabaseMetaData(avtDatabaseMetaData *md)
     {
         JSONRootDataSet &dset =  root_md.DataSet(dset_names[i]);
         int nblocks      = dset.NumberOfDomains();
-        int spatial_dim  = atoi(dset.Mesh().Tag("spatial_dim").c_str());
-        int topo_dim     = atoi(dset.Mesh().Tag("topo_dim").c_str());
+        int spatial_dim  = StringHelpers::vstrtonum<int>(dset.Mesh().Tag("spatial_dim").c_str());
+        int topo_dim     = StringHelpers::vstrtonum<int>(dset.Mesh().Tag("topo_dim").c_str());
         int block_origin = 0;
         double *extents = NULL;
 
@@ -329,7 +329,7 @@ avtMFEMFileFormat::PopulateDatabaseMetaData(avtDatabaseMetaData *md)
                           block_origin,
                           spatial_dim, topo_dim);
 
-        md->GetMeshes(i).LODs = atoi(dset.Mesh().Tag("max_lods").c_str());
+        md->GetMeshes(i).LODs = StringHelpers::vstrtonum<int>(dset.Mesh().Tag("max_lods").c_str());
         // Indicate that we're providing original cells.
         md->GetMeshes(i).containsOriginalCells = true;
         // Add builtin mfem fields related to the mesh:
@@ -353,7 +353,7 @@ avtMFEMFileFormat::PopulateDatabaseMetaData(avtDatabaseMetaData *md)
         {
             JSONRootEntry &field = dset.Field(field_names[j]);
             std::string slod = field.Tag("lod");
-            int ilod = std::min(md->GetMeshes(i).LODs,atoi(slod.c_str()));
+            int ilod = std::min(md->GetMeshes(i).LODs,StringHelpers::vstrtonum<int>(slod.c_str()));
             selectedLOD = std::max(selectedLOD,ilod);
             std::string f_assoc = field.Tag("assoc");
 
@@ -847,7 +847,7 @@ avtMFEMFileFormat::GetRefinedVar(const std::string &var_name,
     JSONRootEntry &field = root->DataSet(mesh_name).Field(var_name);
     string field_path = field.Path().Expand(domain);
     bool var_is_nodal = field.Tag("assoc") == "nodes";
-    int  ncomps       = atoi(field.Tag("comps").c_str());
+    int  ncomps       = StringHelpers::vstrtonum<int>(field.Tag("comps").c_str());
     string cat_path = root->DataSet(mesh_name).CatPath().Get();
 
     GridFunction *gf = 0;

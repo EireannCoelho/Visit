@@ -13,6 +13,7 @@
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
+#include <errno.h>
 #ifndef _WIN32
 #include <unistd.h>
 #include <libgen.h>
@@ -410,7 +411,16 @@ int wdata_parse_metadata_file(const char *file_name, wdata_metadata *md)
                 if (itag == 0)
                     sprintf(md->consts[md->nconsts].name, "%s", ptag);
                 else if (itag == 1)
-                    md->consts[md->nconsts].value = atof(ptag);
+                {
+                    char *endptr = NULL;
+                    errno = 0;
+                    md->consts[md->nconsts].value = strtod(ptag, &endptr);
+                    if (errno != 0 || endptr == ptag)
+                    {
+                        fprintf(stderr, "Invalid numeric constant value \"%s\"\n", ptag);
+                        return WDATA_ERROR_WTXTFILE_INCOMPLETE_CONST_ITAG2;
+                    }
+                }
                 else if (itag == 2)
                     sprintf(md->consts[md->nconsts].unit, "%s", ptag);
                 replace_str(s, ptag, " ");

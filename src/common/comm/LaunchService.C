@@ -4,6 +4,7 @@
 
 #include <LaunchService.h>
 
+#include <StringHelpers.h>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -189,7 +190,7 @@ LaunchService::SetupGatewaySocketBridgeIfNeeded(stringVector &launchArgs)
     {
         if (i<launchArgs.size()-1 && launchArgs[i] == "-port")
         {
-            oldlocalport = atoi(launchArgs[i+1].c_str());
+            oldlocalport = StringHelpers::vstrtonum<int>(launchArgs[i+1].c_str());
             portargument = i+1;
         }
         else if (i<launchArgs.size()-1 && launchArgs[i] == "-host")

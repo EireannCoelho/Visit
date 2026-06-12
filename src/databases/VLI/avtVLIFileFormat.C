@@ -7,6 +7,7 @@
 // ************************************************************************* //
 
 #include <VLIFileManager.h>
+#include <StringHelpers.h>
 #include <avtVLIFileFormat.h>
 #include <avtDataRangeSelection.h>
 
@@ -125,7 +126,7 @@ int InvokeRemoteCall(std::string host, int port, int call) {
 
 
     if (read(conn, in_buffer, 4) == 4) {
-        if (atoi(in_buffer)) {
+        if (StringHelpers::vstrtonum<int>(in_buffer)) {
             VLIDEBUG << "InvokeRemoteCall(): Client couldn't call server function " << (call ? "Count." : "Query.") << endl;
             return -1;
         }
@@ -342,15 +343,15 @@ void *avtVLIFileFormat::threadCommServer(void *in) {
                         d = '1';
                         ServerRead(conn, buf, 39, -1);
                         char *dbuf = strdup(buf);
-                        int _nservers = atoi(&dbuf[36]); dbuf[36] = 0;
-                        int _nitems = atoi(&dbuf[21]); dbuf[21] = 0;
-                        int _nattr = atoi(&dbuf[18]); dbuf[18] = 0;
-                        int _itemsz = atoi(&dbuf[15]); dbuf[15] = 0;
+                        int _nservers = StringHelpers::vstrtonum<int>(&dbuf[36]); dbuf[36] = 0;
+                        int _nitems = StringHelpers::vstrtonum<int>(&dbuf[21]); dbuf[21] = 0;
+                        int _nattr = StringHelpers::vstrtonum<int>(&dbuf[18]); dbuf[18] = 0;
+                        int _itemsz = StringHelpers::vstrtonum<int>(&dbuf[15]); dbuf[15] = 0;
                         int _dims[3];
-                        _dims[2] = atoi(&dbuf[11]); dbuf[11] = 0;
-                        _dims[1] = atoi(&dbuf[7]); dbuf[7] = 0;
-                        _dims[0] = atoi(&dbuf[3]); dbuf[3] = 0;
-                        int _files = atoi(dbuf);
+                        _dims[2] = StringHelpers::vstrtonum<int>(&dbuf[11]); dbuf[11] = 0;
+                        _dims[1] = StringHelpers::vstrtonum<int>(&dbuf[7]); dbuf[7] = 0;
+                        _dims[0] = StringHelpers::vstrtonum<int>(&dbuf[3]); dbuf[3] = 0;
+                        int _files = StringHelpers::vstrtonum<int>(dbuf);
                         sprintf(tmp, "**** nservers = %d, nitems = %d, nattr = %d, itemsz = %d, dims = %d %d %d, files = %d\n", _nservers, _nitems, _nattr, _itemsz, _dims[0], _dims[1], _dims[2], _files);
                         VLIDEBUG << tmp;
                         
@@ -362,7 +363,7 @@ void *avtVLIFileFormat::threadCommServer(void *in) {
                                 ServerRead(conn, sbuf, 255, -1);
                                 if ((st = strstr(sbuf, ":")) != NULL) {
                                         *st++ = 0; 
-                                        this->sport[i] = atoi(st);
+                                        this->sport[i] = StringHelpers::vstrtonum<int>(st);
                                         this->shostname[i] = std::string(sbuf);
                                 } else d = '0';
                                 

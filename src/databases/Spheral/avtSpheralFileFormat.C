@@ -8,6 +8,7 @@
 
 #include <avtSpheralFileFormat.h>
 
+#include <StringHelpers.h>
 #include <vtkAppendPolyData.h>
 #include <vtkDoubleArray.h>
 #include <vtkPolyData.h>
@@ -267,13 +268,13 @@ avtSpheralFileFormat::ParseHeader(istream &ifile)
         }
         else if (strncmp(line, "!Cycle", strlen("!Cycle")) == 0)
         {
-            cycle = atoi(line + word_starts[1]);
+            cycle = StringHelpers::vstrtonum<int>(line + word_starts[1]);
             gotCycle = true;
             continue;
         }
         else if (strncmp(line, "!Time", strlen("!Time")) == 0)
         {
-            dtime = atof(line + word_starts[1]);
+            dtime = StringHelpers::vstrtonum<double>(line + word_starts[1]);
             gotTime = true;
             continue;
         }
@@ -307,7 +308,7 @@ avtSpheralFileFormat::ParseHeader(istream &ifile)
     {
         if (nwords <= 1)
             EXCEPTION1(InvalidFilesException, rootfile.c_str());
-        ndomains = atoi(line + word_starts[1]);
+        ndomains = StringHelpers::vstrtonum<int>(line + word_starts[1]);
         if (ndomains == 0 && line[word_starts[1]] != '0')
             EXCEPTION1(InvalidFilesException, rootfile.c_str());
         DetermineSubFiles(ifile, ndomains);
@@ -452,7 +453,7 @@ avtSpheralFileFormat::ParseField(char *line, int nwords,
         //
         // Get the vector dimension.
         //
-        int dim = atoi(line + word_starts[3]);
+        int dim = StringHelpers::vstrtonum<int>(line + word_starts[3]);
         if (dim == 0 && line[word_starts[3]] != '0')
         {
             debug1 << "Internal error parsing dim of field " 
@@ -495,7 +496,7 @@ avtSpheralFileFormat::ParseField(char *line, int nwords,
         int dim1 = 0, dim2 = 0;
         if (dims_listed >= 1)
         {
-            dim1 = atoi(line + word_starts[3]);
+            dim1 = StringHelpers::vstrtonum<int>(line + word_starts[3]);
             if (dim1 == 0 && line[word_starts[3]] != '0')
             {
                 debug1 << "Internal error parsing dim of field " 
@@ -505,7 +506,7 @@ avtSpheralFileFormat::ParseField(char *line, int nwords,
         }
         if (dims_listed >= 2)
         {
-            dim2 = atoi(line + word_starts[4]);
+            dim2 = StringHelpers::vstrtonum<int>(line + word_starts[4]);
             if (dim2 == 0 && line[word_starts[4]] != '0')
             {
                 debug1 << "Internal error parsing 2nd dim of field " 
@@ -598,7 +599,7 @@ avtSpheralFileFormat::ParseNodeList(char *line, int nwords,
     int nnodes = -1;
     if (nwords >= 3)
     {
-        nnodes = atoi(line + word_starts[2]);
+        nnodes = StringHelpers::vstrtonum<int>(line + word_starts[2]);
         if (nnodes == 0 && line[word_starts[2]] != '0')
         {
             debug1 << "Internal error parsing number of nodes." <<endl;
@@ -1172,7 +1173,7 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
                        << "error." << endl;
                 EXCEPTION1(InvalidFilesException, current_file.c_str());
             }
-            double val = atof(line + offsets[0]);
+            double val = StringHelpers::vstrtonum<double>(line + offsets[0]);
             arr->SetTuple1(i, val);
         }
         rv = arr;
@@ -1195,7 +1196,7 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
             }
             int j;
             for (j = 0 ; j < actual_dim ; j++)
-                vals[j] = atof(line + offsets[j]);
+                vals[j] = StringHelpers::vstrtonum<double>(line + offsets[j]);
             for (j = actual_dim ; j < working_dim ; j++)
                 vals[j] = 0.;
             arr->SetTuple(i, vals);
@@ -1221,11 +1222,11 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
                            << endl;
                     EXCEPTION1(InvalidFilesException, current_file.c_str());
                 }
-                vals[0] = atof(line + offsets[0]);
-                vals[1] = atof(line + offsets[1]);
+                vals[0] = StringHelpers::vstrtonum<double>(line + offsets[0]);
+                vals[1] = StringHelpers::vstrtonum<double>(line + offsets[1]);
                 vals[2] = 0.;
-                vals[3] = atof(line + offsets[2]);
-                vals[4] = atof(line + offsets[3]);
+                vals[3] = StringHelpers::vstrtonum<double>(line + offsets[2]);
+                vals[4] = StringHelpers::vstrtonum<double>(line + offsets[3]);
                 vals[5] = 0.;
                 vals[6] = 0.;
                 vals[7] = 0.;
@@ -1244,15 +1245,15 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
                            << endl;
                     EXCEPTION1(InvalidFilesException, current_file.c_str());
                 }
-                vals[0] = atof(line + offsets[0]);
-                vals[1] = atof(line + offsets[1]);
-                vals[2] = atof(line + offsets[2]);
-                vals[3] = atof(line + offsets[3]);
-                vals[4] = atof(line + offsets[4]);
-                vals[5] = atof(line + offsets[5]);
-                vals[6] = atof(line + offsets[6]);
-                vals[7] = atof(line + offsets[7]);
-                vals[8] = atof(line + offsets[8]);
+                vals[0] = StringHelpers::vstrtonum<double>(line + offsets[0]);
+                vals[1] = StringHelpers::vstrtonum<double>(line + offsets[1]);
+                vals[2] = StringHelpers::vstrtonum<double>(line + offsets[2]);
+                vals[3] = StringHelpers::vstrtonum<double>(line + offsets[3]);
+                vals[4] = StringHelpers::vstrtonum<double>(line + offsets[4]);
+                vals[5] = StringHelpers::vstrtonum<double>(line + offsets[5]);
+                vals[6] = StringHelpers::vstrtonum<double>(line + offsets[6]);
+                vals[7] = StringHelpers::vstrtonum<double>(line + offsets[7]);
+                vals[8] = StringHelpers::vstrtonum<double>(line + offsets[8]);
                 arr->SetTuple(i, vals);
             }
         }
@@ -1276,11 +1277,11 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
                            << endl;
                     EXCEPTION1(InvalidFilesException, current_file.c_str());
                 }
-                vals[0] = atof(line + offsets[0]);
-                vals[1] = atof(line + offsets[1]);
+                vals[0] = StringHelpers::vstrtonum<double>(line + offsets[0]);
+                vals[1] = StringHelpers::vstrtonum<double>(line + offsets[1]);
                 vals[2] = 0.;
-                vals[3] = atof(line + offsets[2]);
-                vals[4] = atof(line + offsets[3]);
+                vals[3] = StringHelpers::vstrtonum<double>(line + offsets[2]);
+                vals[4] = StringHelpers::vstrtonum<double>(line + offsets[3]);
                 vals[5] = 0.;
                 vals[6] = 0.;
                 vals[7] = 0.;
@@ -1299,15 +1300,15 @@ avtSpheralFileFormat::ReadField(istream &ifile, int nodeListIndex,
                            << endl;
                     EXCEPTION1(InvalidFilesException, current_file.c_str());
                 }
-                vals[0] = atof(line + offsets[0]);
-                vals[1] = atof(line + offsets[1]);
-                vals[2] = atof(line + offsets[2]);
-                vals[3] = atof(line + offsets[3]);
-                vals[4] = atof(line + offsets[4]);
-                vals[5] = atof(line + offsets[5]);
-                vals[6] = atof(line + offsets[6]);
-                vals[7] = atof(line + offsets[7]);
-                vals[8] = atof(line + offsets[8]);
+                vals[0] = StringHelpers::vstrtonum<double>(line + offsets[0]);
+                vals[1] = StringHelpers::vstrtonum<double>(line + offsets[1]);
+                vals[2] = StringHelpers::vstrtonum<double>(line + offsets[2]);
+                vals[3] = StringHelpers::vstrtonum<double>(line + offsets[3]);
+                vals[4] = StringHelpers::vstrtonum<double>(line + offsets[4]);
+                vals[5] = StringHelpers::vstrtonum<double>(line + offsets[5]);
+                vals[6] = StringHelpers::vstrtonum<double>(line + offsets[6]);
+                vals[7] = StringHelpers::vstrtonum<double>(line + offsets[7]);
+                vals[8] = StringHelpers::vstrtonum<double>(line + offsets[8]);
                 arr->SetTuple(i, vals);
             }
         }
@@ -1375,7 +1376,7 @@ avtSpheralFileFormat::ReadNodeList(istream &ifile, int nodeListIndex)
         EXCEPTION1(InvalidFilesException, current_file.c_str());
     }
 
-    int nNodes = atoi(line + offsets[2]);
+    int nNodes = StringHelpers::vstrtonum<int>(line + offsets[2]);
     if (nNodes < 0)
     {
         debug1 << "Determined number of nodes to be non-positive.  Probably "
@@ -1403,7 +1404,7 @@ avtSpheralFileFormat::ReadNodeList(istream &ifile, int nodeListIndex)
         debug1 << "Internal discrepancy between position field names." << endl;
         EXCEPTION1(InvalidFilesException, current_file.c_str());
     }
-    int dim = atoi(line + offsets[3]);
+    int dim = StringHelpers::vstrtonum<int>(line + offsets[3]);
     if (dim != 2 && dim != 3)
     {
         debug1 << "Only supports 2D and 3D points." << endl;
@@ -1427,7 +1428,7 @@ avtSpheralFileFormat::ReadNodeList(istream &ifile, int nodeListIndex)
         for (int j = 0 ; j < 3 ; j++)
         {
             if (j < dim)
-                pt[j] = atof(line + offsets[j]);
+                pt[j] = StringHelpers::vstrtonum<double>(line + offsets[j]);
             else
                 pt[j] = 0.;
         }
@@ -1561,7 +1562,7 @@ avtSpheralFileFormat::GetTimeFromFilename(const char *f) const
     if (strstr(f, "time=") == NULL)
         return FORMAT_INVALID_TIME;
 
-    double rv = atof(strstr(f, "time=") + strlen("time="));
+    double rv = StringHelpers::vstrtonum<double>(strstr(f, "time=") + strlen("time="));
     return rv;
 }
 
@@ -1586,7 +1587,7 @@ avtSpheralFileFormat::GetCycleFromFilename(const char *f) const
     if (strstr(f, "cycle=") == NULL)
         return FORMAT_INVALID_CYCLE;
 
-    int rv = atoi(strstr(f, "cycle=") + strlen("cycle="));
+    int rv = StringHelpers::vstrtonum<int>(strstr(f, "cycle=") + strlen("cycle="));
     return rv;
 }
 

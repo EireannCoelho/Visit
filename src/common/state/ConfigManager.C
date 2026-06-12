@@ -1171,16 +1171,17 @@ ConfigManager::ReadFieldData(std::istream& in,
 bool
 ConfigManager::ReadObject(std::istream& in, DataNode *parentNode)
 {
-    // Query current locale setting
-    std::string current_locale = setlocale(LC_ALL, 0);
+    // Query current numeric locale setting and use the environment default
+    // so LC_NUMERIC is respected when reading numeric config values.
+    std::string current_locale = setlocale(LC_NUMERIC, NULL);
 
-    // Force US locale.
-    const char * result = setlocale(LC_ALL, "en_US.UTF-8");
+    const char * result = setlocale(LC_NUMERIC, "");
 
     // Did we succeed?
     if (result == NULL)
     {
-        debug1 << "setlocale failed! This may result in erroneous reads..."
+        debug1 << "setlocale(LC_NUMERIC, \"\") failed! This may result in "
+                  "erroneous reads..."
             << endl;
     }
 
@@ -1189,7 +1190,7 @@ ConfigManager::ReadObject(std::istream& in, DataNode *parentNode)
     bool retval = ReadObjectHelper(in, parentNode, te);
 
     // Restore previous locale.
-    setlocale(LC_ALL, current_locale.c_str());
+    setlocale(LC_NUMERIC, current_locale.c_str());
 
     return retval;
 }

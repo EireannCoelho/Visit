@@ -8,6 +8,7 @@
 
 #include <avtTCGAFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 
 #include <vtkFloatArray.h>
@@ -461,6 +462,6 @@ extractXY(const string &str, const string &suffix, int &x, int &y)
     string yStr = str.substr(i1+1, (i0-i1-1));
     string xStr = str.substr(i2+1, (i1-i2-1));
     
-    x = atoi(xStr.c_str());
-    y = atoi(yStr.c_str());
+    x = StringHelpers::vstrtonum<int>(xStr.c_str());
+    y = StringHelpers::vstrtonum<int>(yStr.c_str());
 }

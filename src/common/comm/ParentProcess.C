@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <cerrno>
+#include <StringHelpers.h>
 #include <cstdlib>
 #include <cstring>
 #if defined(_WIN32)
@@ -305,7 +306,7 @@ ParentProcess::Connect(int numRead, int numWrite, int *argc, char **argv[],
         {
             if(rhostSpecified && (i + 1 < *argc))
             {
-                port = atoi(argv2[i + 1]);
+                port = StringHelpers::vstrtonum<int>(argv2[i + 1]);
                 debug5 << mName << "port = " << port << endl;
                 deleteCount = 2;
             }

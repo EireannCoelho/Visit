@@ -8,6 +8,7 @@
 
 #include <avtparaDISOptions.h>
 
+#include <StringHelpers.h>
 #include <DBOptionsAttributes.h>
 #include <DebugStream.h>
 
@@ -43,7 +44,7 @@ GetparaDISReadOptions(void)
     int useMNType = 0; 
     char *cp = getenv("PARADIS_USE_MN_MATERIALS"); 
     if (cp) {
-      useMNType = atoi(cp); 
+      useMNType = StringHelpers::vstrtonum<int>(cp); 
       debug1 << "PARADIS_USE_MN_MATERIALS is " << cp << " and useMNType is " << useMNType << endl; 
     }/*
        else {
@@ -61,12 +62,12 @@ GetparaDISReadOptions(void)
 
     double threshold = -1.0; 
     cp = getenv("PARADIS_NN_ARM_THRESHOLD"); 
-    if (cp) threshold = atof(cp); 
+    if (cp) threshold = StringHelpers::vstrtonum<double>(cp); 
     rv->SetDouble(PARADIS_NN_ARM_THRESHOLD, threshold); 
 
     int debug=0;
     cp = getenv("PARADIS_VERBOSITY"); 
-    if (cp) debug=atoi(cp); 
+    if (cp) debug=StringHelpers::vstrtonum<int>(cp); 
     debug1 << "paradis debug set to " << debug << endl;
     rv->SetInt(PARADIS_VERBOSITY, debug);
     
@@ -76,7 +77,7 @@ GetparaDISReadOptions(void)
     
     debug = 0; 
     cp = getenv("PARADIS_ENABLE_DEBUG_OUTPUT"); 
-    if (cp) debug=atoi(cp); 
+    if (cp) debug=StringHelpers::vstrtonum<int>(cp); 
     rv->SetBool(PARADIS_ENABLE_DEBUG_OUTPUT, debug); 
     
     return rv;

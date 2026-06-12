@@ -7,6 +7,7 @@
 // ************************************************************************* //
 
 #include <avtMTMDFileFormatInterface.h>
+#include <StringHelpers.h>
 #include <avtParallel.h>
 #include "ADIOSFileObject.h"
 #include "avtPixieFileFormat.h"
@@ -702,7 +703,7 @@ avtPixieFileFormat::GetTimeStep(const std::string &vname, int &ts)
     if (vname.substr(0, prefix.size()) == prefix)
     {
         index = vname.find("/", 1);
-        ts = atoi(vname.substr(prefix.size(), index-prefix.size()).c_str());
+        ts = StringHelpers::vstrtonum<int>(vname.substr(prefix.size(), index-prefix.size()).c_str());
         return true;
     }
 

@@ -8,6 +8,7 @@
 
 #include <avtEnzoFileFormat.h>
 
+#include <StringHelpers.h>
 #include <visit-config.h>
 
 #include <string>
@@ -381,7 +382,7 @@ avtEnzoFileFormat::ReadHierachyFile()
             buff = "";
             while ((c=h.get()) != '[');
             while ((c=h.get()) != ']') buff += c;
-            int gridID = atoi(buff.c_str());
+            int gridID = StringHelpers::vstrtonum<int>(buff.c_str());
             h.get(); // -
             h.get(); // >
             h >> buff;
@@ -844,7 +845,7 @@ int avtEnzoFileFormat::GetCycleFromFilename(const char *cfilename) const
     if (f.length() > 4)
         f = f.substr(f.length() - 4);
 
-    return atoi(f.c_str());
+    return StringHelpers::vstrtonum<int>(f.c_str());
 }
 
 // ****************************************************************************

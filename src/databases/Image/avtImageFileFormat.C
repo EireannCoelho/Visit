@@ -8,6 +8,7 @@
 
 #include <avtImageFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <vector>
 #include <visitstream.h>
@@ -274,12 +275,12 @@ avtImageFileFormat::ReadImageVolumeHeader(void)
                 continue;
             if (strncmp(line, "Z_START:", strlen("Z_START:")) == 0)
             {
-                zStart = atof(line + strlen("Z_START:"));
+                zStart = StringHelpers::vstrtonum<double>(line + strlen("Z_START:"));
                 specifiedZStart = true;
             }    
             else if (strncmp(line, "Z_STEP:", strlen("Z_STEP:")) == 0)
             {
-                zStep = atof(line + strlen("Z_STEP:"));
+                zStep = StringHelpers::vstrtonum<double>(line + strlen("Z_STEP:"));
                 specifiedZStep = true;
             }    
             else

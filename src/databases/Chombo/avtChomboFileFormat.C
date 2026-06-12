@@ -8,6 +8,7 @@
 
 #include <avtChomboFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <vector>
 #include <cstring>
@@ -1376,7 +1377,7 @@ avtChomboFileFormat::InitializeReader(void)
     {
         if (varnames[i].find("fraction-") == 0)
         {
-            int val = atoi(varnames[i].c_str()+9) + 1;
+            int val = StringHelpers::vstrtonum<int>(varnames[i].c_str()+9) + 1;
 
             if (val > nMaterials)
                 nMaterials = val;

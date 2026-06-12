@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <AttributeGroup.h>
+#include <StringHelpers.h>
 #include <EqualVal.h>
 #include <Interpolator.h>
 #include <Connection.h>
@@ -2553,19 +2554,19 @@ AttributeGroup::VersionLessThan(const char *configVersion, const char *version)
         else
             betas[i] = 1;
 
-        // Use strtok to get all of the version numbers.  Note that atoi()
+        // Use strtok to get all of the version numbers.  Note that StringHelpers::vstrtonum<int>()
         // returns 0 if given a NULL string, which is what we want.
         char *p = strtok(buf, ".");
         if(p)
         {
-            versions[i][0] = atoi(p);
+            versions[i][0] = StringHelpers::vstrtonum<int>(p);
             p = strtok(NULL, ".");
             if(p)
             {
-                versions[i][1] = atoi(p);
+                versions[i][1] = StringHelpers::vstrtonum<int>(p);
                 p = strtok(NULL, ".");
                 if(p)
-                    versions[i][2] = atoi(p);
+                    versions[i][2] = StringHelpers::vstrtonum<int>(p);
             }
         }
     }

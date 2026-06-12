@@ -156,7 +156,7 @@ int arg_parse_args(int *argc, char *argv[]){
               fprintf(stderr, "ERROR -- arg_parse_args -- missing argument to %s\n", entry->_flag); 
               return 0; 
             }
-            *values++ = atoi(argv[argnum]);
+            *values++ = (int) strtol(argv[argnum], NULL, 10);
             ConsumeArg(argc, argv, argnum); 
           }    
         }    

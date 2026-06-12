@@ -10,6 +10,7 @@
 #include "RC_cpp_lib/stringutil.h"
 #include "paraDIS_lib/paradis.h"
 #include <DebugStream.h>
+#include <StringHelpers.h>
 #include "parallelParaDIS.h"
 #include <vector>
 #include <errno.h>
@@ -429,9 +430,9 @@ inline void MeshElementFetcher:: InterpretTextElement(std::string line, long lin
   }
   long lineIndex = 0; 
   for (lineIndex = 0; lineIndex < 3*mPointsPerElement; ) {
-    location[0] = strtod(linetokens[lineIndex++].c_str(), NULL); 
-    location[1] = strtod(linetokens[lineIndex++].c_str(), NULL); 
-    location[2] = strtod(linetokens[lineIndex++].c_str(), NULL); 
+    location[0] = StringHelpers::vstrtonum<double>(linetokens[lineIndex++].c_str()); 
+    location[1] = StringHelpers::vstrtonum<double>(linetokens[lineIndex++].c_str()); 
+    location[2] = StringHelpers::vstrtonum<double>(linetokens[lineIndex++].c_str()); 
     debug5 << "Setting point " << mOutputIndex << " to (" << location[0] << ", " << location[1] << ", " << location[2] << ")" << endl; 
     ((vtkPoints *)mOutputData)->SetPoint(mOutputIndex++, location); 
     
@@ -554,7 +555,7 @@ void VarElementFetcher:: InterpretTextElement(std::string line, long linenum) {
   debug5 << "Element " << mOutputIndex << " value = ("; 
   long i=0; 
   for (i=0; i < mNumVarComponents; ++i ) {
-    mVarBuffer[i] = strtod(linetokens[i+mVarTokenPositionInElement].c_str(), NULL);
+    mVarBuffer[i] = StringHelpers::vstrtonum<double>(linetokens[i+mVarTokenPositionInElement].c_str());
     debug5 << mVarBuffer[i] << ", ";     
   }
   debug5 << ")" << endl;
@@ -735,7 +736,7 @@ bool ParallelData:: ParseMetaDataFile(void) {
           debug1 << "Bad BINARY tuple: " << linetokens[tokennum] << endl; 
           return false; 
         }
-        long typeSize = atol(typetuple[1].c_str()); 
+        long typeSize = StringHelpers::vstrtonum<long>(typetuple[1].c_str()); 
         long typenum = -1; 
         if (typetuple[0] == "D") {
           debug3 << "sizeof(D-double)=" << typeSize << endl; 
@@ -778,7 +779,7 @@ bool ParallelData:: ParseMetaDataFile(void) {
         filename = datadir + filename; 
       }
       fileset->mFileNames.push_back(filename); 
-      fileset->mElemsPerFile.push_back(atol(linetokens[3].c_str())); 
+      fileset->mElemsPerFile.push_back(StringHelpers::vstrtonum<long>(linetokens[3].c_str())); 
       continue;
     }
 
@@ -821,7 +822,7 @@ bool ParallelData::ParseFormatString(string formatString, FileSet *fileset) {
       vartype = token.substr(startparen+1, colon-startparen-1), 
       componentstr = token.substr(colon+1, endparen-colon-1); 
 
-    long components = atol(componentstr.c_str()); 
+    long components = StringHelpers::vstrtonum<long>(componentstr.c_str()); 
     fileset->AddVar(varname, vartype, components); 
   }
   return true;    

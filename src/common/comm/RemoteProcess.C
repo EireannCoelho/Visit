@@ -3,6 +3,7 @@
 // details.  No copyright assignment is required to contribute to VisIt.
 
 #include <cerrno>
+#include <StringHelpers.h>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -497,7 +498,7 @@ RemoteProcess::GetSocketAndPort()
     const char *visitPort = getenv("VISIT_INITIAL_PORT");
     if(visitPort != NULL)
     {
-        listenPortNum = atoi(visitPort);
+        listenPortNum = StringHelpers::vstrtonum<int>(visitPort);
         if(listenPortNum < 1024)
             listenPortNum = 1024;
     }

@@ -7,6 +7,7 @@
 // ************************************************************************* //
 
 #include <avtM3DC1FileFormat.h>
+#include <StringHelpers.h>
 #include <avtM3DC1Field.h>
 
 #include <string>
@@ -887,7 +888,7 @@ avtM3DC1FileFormat::GetMesh(int timestate, const char *meshname)
   // Parse the mesh variable name to get the refinement level.
   int refinement;
 
-  if( refinedMesh && atoi(&(meshnamePtr[1])) == m_refinement )
+  if( refinedMesh && StringHelpers::vstrtonum<int>(&(meshnamePtr[1])) == m_refinement )
       refinement = m_refinement;
   else
     refinement = 0;

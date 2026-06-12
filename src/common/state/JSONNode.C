@@ -4,6 +4,7 @@
 
 #include <JSONNode.h>
 
+#include <StringHelpers.h>
 #include <visitstream.h>
 #include <stack>
 #include <cstdlib>
@@ -968,7 +969,7 @@ JSONNode::AsLong() const{
     else if(type == JSONDOUBLE)
         res = (long) GetDouble();
     else if(type == JSONSTRING)
-        res = atol(GetString().c_str());
+        res = StringHelpers::vstrtonum<long>(GetString().c_str());
     else
         res = 0;
 
@@ -993,7 +994,7 @@ JSONNode::AsDouble() const{
     else if(type == JSONDOUBLE)
         res = (double) GetDouble();
     else if(type == JSONSTRING)
-        res = (double)atof(GetString().c_str());
+        res = (double)StringHelpers::vstrtonum<double>(GetString().c_str());
     else
         res = 0;
 

@@ -7,6 +7,7 @@
 
 #include <avtCarpetHDF5FileFormat.h>
 
+#include <StringHelpers.h>
 //#define H5_USE_16_API 1
 #include <hdf5.h>
 #include <visit-hdf5.h>
@@ -1168,7 +1169,7 @@ static herr_t H5iter(hid_t group_id, const char *member_name, void *operator_dat
       int map = 0;
       if (strstr(member_name, "m="))
       {
-         map = atoi(strstr(member_name, "m=")+2);
+         map = StringHelpers::vstrtonum<int>(strstr(member_name, "m=")+2);
       }
       
       // find out scalar type of variable

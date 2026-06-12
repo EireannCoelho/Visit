@@ -8,6 +8,7 @@
 
 #include <avtH5NimrodFileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 
 #include <vtkFloatArray.h>
@@ -234,7 +235,7 @@ avtH5NimrodFileFormat::avtH5NimrodFileFormat (const char *filename):
               EXCEPTION1( InvalidVariableException, "H5NIMROD Read Attribute - 'Step number' was not found or wrong type" );
             }
 
-            cycles.push_back( atoi(stepnumber) );
+            cycles.push_back( StringHelpers::vstrtonum<int>(stepnumber) );
 
             debug5 << "step number: " << stepnumber << std::endl;
 

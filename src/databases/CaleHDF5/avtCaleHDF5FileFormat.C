@@ -8,6 +8,7 @@
 
 #include <avtCaleHDF5FileFormat.h>
 
+#include <StringHelpers.h>
 #include <string>
 #include <vector>
 
@@ -1576,7 +1577,7 @@ avtCaleHDF5FileFormat::GetCycleFromFilename(const char *f) const
     if (j > 0)
     {
         strncpy(cycstr,f+i+1,j);
-        c = atoi(cycstr);
+        c = StringHelpers::vstrtonum<int>(cycstr);
     }
     else
     {

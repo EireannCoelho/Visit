@@ -173,6 +173,19 @@ common/CMakeFiles/visitcommon.dir/state/Variant.C.o: \
  /usr/include/c++/11/bits/stl_multimap.h \
  /usr/include/c++/11/bits/erase_if.h \
  /home/users/ecoelho/visit3.4.0/src/common/state/./JSONNode.h \
+ /home/users/ecoelho/visit3.4.0/src/common/utility/./StringHelpers.h \
+ /home/users/ecoelho/visit3.4.0/src/common/utility/./utility_exports.h \
+ /usr/include/c++/11/set /usr/include/c++/11/bits/stl_set.h \
+ /usr/include/c++/11/bits/stl_multiset.h /usr/include/c++/11/cstring \
+ /usr/include/string.h /usr/include/strings.h \
+ /usr/include/x86_64-linux-gnu/bits/strings_fortified.h \
+ /usr/include/x86_64-linux-gnu/bits/string_fortified.h \
+ /home/users/ecoelho/visit3.4.0/src/common/utility/./maptypes.h \
+ /usr/include/c++/11/algorithm /usr/include/c++/11/bits/stl_algo.h \
+ /usr/include/c++/11/bits/algorithmfwd.h \
+ /usr/include/c++/11/bits/stl_heap.h \
+ /usr/include/c++/11/bits/stl_tempbuf.h \
+ /usr/include/c++/11/bits/uniform_int_dist.h \
  /home/users/ecoelho/visit3.4.0/src/common/comm/./Connection.h \
  /home/users/ecoelho/visit3.4.0/src/common/comm/./comm_exports.h \
  /home/users/ecoelho/visit3.4.0/src/common/comm/./TypeRepresentation.h
